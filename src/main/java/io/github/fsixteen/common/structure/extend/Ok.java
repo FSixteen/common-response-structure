@@ -2,13 +2,21 @@ package io.github.fsixteen.common.structure.extend;
 
 import io.github.fsixteen.common.structure.Response;
 import io.github.fsixteen.common.structure.Response.SimpleResponse;
+import io.github.fsixteen.common.structure.extend.oks.OkApprove;
+import io.github.fsixteen.common.structure.extend.oks.OkArchive;
 import io.github.fsixteen.common.structure.extend.oks.OkArgs;
+import io.github.fsixteen.common.structure.extend.oks.OkCancel;
 import io.github.fsixteen.common.structure.extend.oks.OkCheck;
 import io.github.fsixteen.common.structure.extend.oks.OkDelete;
+import io.github.fsixteen.common.structure.extend.oks.OkDisable;
 import io.github.fsixteen.common.structure.extend.oks.OkDownload;
+import io.github.fsixteen.common.structure.extend.oks.OkEnable;
 import io.github.fsixteen.common.structure.extend.oks.OkExisted;
+import io.github.fsixteen.common.structure.extend.oks.OkExport;
 import io.github.fsixteen.common.structure.extend.oks.OkGeneral;
 import io.github.fsixteen.common.structure.extend.oks.OkInsert;
+import io.github.fsixteen.common.structure.extend.oks.OkLoad;
+import io.github.fsixteen.common.structure.extend.oks.OkLock;
 import io.github.fsixteen.common.structure.extend.oks.OkLogin;
 import io.github.fsixteen.common.structure.extend.oks.OkLogout;
 import io.github.fsixteen.common.structure.extend.oks.OkNondata;
@@ -17,10 +25,13 @@ import io.github.fsixteen.common.structure.extend.oks.OkOthers;
 import io.github.fsixteen.common.structure.extend.oks.OkPause;
 import io.github.fsixteen.common.structure.extend.oks.OkPermission;
 import io.github.fsixteen.common.structure.extend.oks.OkRegist;
+import io.github.fsixteen.common.structure.extend.oks.OkReject;
 import io.github.fsixteen.common.structure.extend.oks.OkReset;
 import io.github.fsixteen.common.structure.extend.oks.OkSelect;
+import io.github.fsixteen.common.structure.extend.oks.OkSend;
 import io.github.fsixteen.common.structure.extend.oks.OkStart;
 import io.github.fsixteen.common.structure.extend.oks.OkStop;
+import io.github.fsixteen.common.structure.extend.oks.OkUnlock;
 import io.github.fsixteen.common.structure.extend.oks.OkUpdate;
 import io.github.fsixteen.common.structure.extend.oks.OkUpload;
 import io.github.fsixteen.common.structure.extend.oks.OkWarning;
@@ -7822,6 +7833,4084 @@ public class Ok {
     public static <T, E> Response<T, E> existedWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
         long totalElements, final String msg) {
         return OkExisted.existedWithSercExts(serviceCode, data, exts, page, size, totalElements, msg);
+    }
+
+    /* ----------------------------------------------------- */
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T> 数据内容类型
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> enable() {
+        return OkEnable.enable();
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> enable(final T data) {
+        return OkEnable.enable(data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> enable(final T data, final long totalElements) {
+        return OkEnable.enable(data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> enable(final T data, final long page, final long size, final long totalElements) {
+        return OkEnable.enable(data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @param msg  自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> enable(final T data, final String msg) {
+        return OkEnable.enable(data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> enable(final T data, final long totalElements, final String msg) {
+        return OkEnable.enable(data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> enable(final T data, final long page, final long size, final long totalElements, final String msg) {
+        return OkEnable.enable(data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> enableWithSerc(final long serviceCode) {
+        return OkEnable.enableWithSerc(serviceCode);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> enableWithSerc(final long serviceCode, final T data) {
+        return OkEnable.enableWithSerc(serviceCode, data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> enableWithSerc(final long serviceCode, final T data, final long totalElements) {
+        return OkEnable.enableWithSerc(serviceCode, data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> enableWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements) {
+        return OkEnable.enableWithSerc(serviceCode, data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param msg         自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> enableWithSerc(final long serviceCode, final T data, final String msg) {
+        return OkEnable.enableWithSerc(serviceCode, data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> enableWithSerc(final long serviceCode, final T data, final long totalElements, final String msg) {
+        return OkEnable.enableWithSerc(serviceCode, data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> enableWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements,
+        final String msg) {
+        return OkEnable.enableWithSerc(serviceCode, data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> enableWithExts(final T data, final E exts) {
+        return OkEnable.enableWithExts(data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> enableWithExts(final T data, final E exts, final long totalElements) {
+        return OkEnable.enableWithExts(data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> enableWithExts(final T data, final E exts, final long page, final long size, final long totalElements) {
+        return OkEnable.enableWithExts(data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @param msg  自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> enableWithExts(final T data, final E exts, final String msg) {
+        return OkEnable.enableWithExts(data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> enableWithExts(final T data, final E exts, final long totalElements, final String msg) {
+        return OkEnable.enableWithExts(data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> enableWithExts(final T data, final E exts, final long page, final long size, final long totalElements,
+        final String msg) {
+        return OkEnable.enableWithExts(data, exts, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> enableWithSercExts(final long serviceCode, final T data, final E exts) {
+        return OkEnable.enableWithSercExts(serviceCode, data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> enableWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements) {
+        return OkEnable.enableWithSercExts(serviceCode, data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> enableWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        final long totalElements) {
+        return OkEnable.enableWithSercExts(serviceCode, data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @param msg         自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> enableWithSercExts(final long serviceCode, final T data, final E exts, final String msg) {
+        return OkEnable.enableWithSercExts(serviceCode, data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> enableWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements, final String msg) {
+        return OkEnable.enableWithSercExts(serviceCode, data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> enableWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        long totalElements, final String msg) {
+        return OkEnable.enableWithSercExts(serviceCode, data, exts, page, size, totalElements, msg);
+    }
+
+    /* ----------------------------------------------------- */
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T> 数据内容类型
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> disable() {
+        return OkDisable.disable();
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> disable(final T data) {
+        return OkDisable.disable(data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> disable(final T data, final long totalElements) {
+        return OkDisable.disable(data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> disable(final T data, final long page, final long size, final long totalElements) {
+        return OkDisable.disable(data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @param msg  自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> disable(final T data, final String msg) {
+        return OkDisable.disable(data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> disable(final T data, final long totalElements, final String msg) {
+        return OkDisable.disable(data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> disable(final T data, final long page, final long size, final long totalElements, final String msg) {
+        return OkDisable.disable(data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> disableWithSerc(final long serviceCode) {
+        return OkDisable.disableWithSerc(serviceCode);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> disableWithSerc(final long serviceCode, final T data) {
+        return OkDisable.disableWithSerc(serviceCode, data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> disableWithSerc(final long serviceCode, final T data, final long totalElements) {
+        return OkDisable.disableWithSerc(serviceCode, data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> disableWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements) {
+        return OkDisable.disableWithSerc(serviceCode, data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param msg         自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> disableWithSerc(final long serviceCode, final T data, final String msg) {
+        return OkDisable.disableWithSerc(serviceCode, data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> disableWithSerc(final long serviceCode, final T data, final long totalElements, final String msg) {
+        return OkDisable.disableWithSerc(serviceCode, data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> disableWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements,
+        final String msg) {
+        return OkDisable.disableWithSerc(serviceCode, data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> disableWithExts(final T data, final E exts) {
+        return OkDisable.disableWithExts(data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> disableWithExts(final T data, final E exts, final long totalElements) {
+        return OkDisable.disableWithExts(data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> disableWithExts(final T data, final E exts, final long page, final long size, final long totalElements) {
+        return OkDisable.disableWithExts(data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @param msg  自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> disableWithExts(final T data, final E exts, final String msg) {
+        return OkDisable.disableWithExts(data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> disableWithExts(final T data, final E exts, final long totalElements, final String msg) {
+        return OkDisable.disableWithExts(data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> disableWithExts(final T data, final E exts, final long page, final long size, final long totalElements,
+        final String msg) {
+        return OkDisable.disableWithExts(data, exts, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> disableWithSercExts(final long serviceCode, final T data, final E exts) {
+        return OkDisable.disableWithSercExts(serviceCode, data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> disableWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements) {
+        return OkDisable.disableWithSercExts(serviceCode, data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> disableWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        final long totalElements) {
+        return OkDisable.disableWithSercExts(serviceCode, data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @param msg         自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> disableWithSercExts(final long serviceCode, final T data, final E exts, final String msg) {
+        return OkDisable.disableWithSercExts(serviceCode, data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> disableWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements, final String msg) {
+        return OkDisable.disableWithSercExts(serviceCode, data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> disableWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        long totalElements, final String msg) {
+        return OkDisable.disableWithSercExts(serviceCode, data, exts, page, size, totalElements, msg);
+    }
+
+    /* ----------------------------------------------------- */
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T> 数据内容类型
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> lock() {
+        return OkLock.lock();
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> lock(final T data) {
+        return OkLock.lock(data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> lock(final T data, final long totalElements) {
+        return OkLock.lock(data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> lock(final T data, final long page, final long size, final long totalElements) {
+        return OkLock.lock(data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @param msg  自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> lock(final T data, final String msg) {
+        return OkLock.lock(data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> lock(final T data, final long totalElements, final String msg) {
+        return OkLock.lock(data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> lock(final T data, final long page, final long size, final long totalElements, final String msg) {
+        return OkLock.lock(data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> lockWithSerc(final long serviceCode) {
+        return OkLock.lockWithSerc(serviceCode);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> lockWithSerc(final long serviceCode, final T data) {
+        return OkLock.lockWithSerc(serviceCode, data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> lockWithSerc(final long serviceCode, final T data, final long totalElements) {
+        return OkLock.lockWithSerc(serviceCode, data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> lockWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements) {
+        return OkLock.lockWithSerc(serviceCode, data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param msg         自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> lockWithSerc(final long serviceCode, final T data, final String msg) {
+        return OkLock.lockWithSerc(serviceCode, data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> lockWithSerc(final long serviceCode, final T data, final long totalElements, final String msg) {
+        return OkLock.lockWithSerc(serviceCode, data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> lockWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements,
+        final String msg) {
+        return OkLock.lockWithSerc(serviceCode, data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> lockWithExts(final T data, final E exts) {
+        return OkLock.lockWithExts(data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> lockWithExts(final T data, final E exts, final long totalElements) {
+        return OkLock.lockWithExts(data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> lockWithExts(final T data, final E exts, final long page, final long size, final long totalElements) {
+        return OkLock.lockWithExts(data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @param msg  自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> lockWithExts(final T data, final E exts, final String msg) {
+        return OkLock.lockWithExts(data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> lockWithExts(final T data, final E exts, final long totalElements, final String msg) {
+        return OkLock.lockWithExts(data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> lockWithExts(final T data, final E exts, final long page, final long size, final long totalElements, final String msg) {
+        return OkLock.lockWithExts(data, exts, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> lockWithSercExts(final long serviceCode, final T data, final E exts) {
+        return OkLock.lockWithSercExts(serviceCode, data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> lockWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements) {
+        return OkLock.lockWithSercExts(serviceCode, data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> lockWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        final long totalElements) {
+        return OkLock.lockWithSercExts(serviceCode, data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @param msg         自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> lockWithSercExts(final long serviceCode, final T data, final E exts, final String msg) {
+        return OkLock.lockWithSercExts(serviceCode, data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> lockWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements, final String msg) {
+        return OkLock.lockWithSercExts(serviceCode, data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> lockWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        long totalElements, final String msg) {
+        return OkLock.lockWithSercExts(serviceCode, data, exts, page, size, totalElements, msg);
+    }
+
+    /* ----------------------------------------------------- */
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T> 数据内容类型
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> unlock() {
+        return OkUnlock.unlock();
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> unlock(final T data) {
+        return OkUnlock.unlock(data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> unlock(final T data, final long totalElements) {
+        return OkUnlock.unlock(data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> unlock(final T data, final long page, final long size, final long totalElements) {
+        return OkUnlock.unlock(data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @param msg  自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> unlock(final T data, final String msg) {
+        return OkUnlock.unlock(data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> unlock(final T data, final long totalElements, final String msg) {
+        return OkUnlock.unlock(data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> unlock(final T data, final long page, final long size, final long totalElements, final String msg) {
+        return OkUnlock.unlock(data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> unlockWithSerc(final long serviceCode) {
+        return OkUnlock.unlockWithSerc(serviceCode);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> unlockWithSerc(final long serviceCode, final T data) {
+        return OkUnlock.unlockWithSerc(serviceCode, data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> unlockWithSerc(final long serviceCode, final T data, final long totalElements) {
+        return OkUnlock.unlockWithSerc(serviceCode, data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> unlockWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements) {
+        return OkUnlock.unlockWithSerc(serviceCode, data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param msg         自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> unlockWithSerc(final long serviceCode, final T data, final String msg) {
+        return OkUnlock.unlockWithSerc(serviceCode, data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> unlockWithSerc(final long serviceCode, final T data, final long totalElements, final String msg) {
+        return OkUnlock.unlockWithSerc(serviceCode, data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> unlockWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements,
+        final String msg) {
+        return OkUnlock.unlockWithSerc(serviceCode, data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> unlockWithExts(final T data, final E exts) {
+        return OkUnlock.unlockWithExts(data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> unlockWithExts(final T data, final E exts, final long totalElements) {
+        return OkUnlock.unlockWithExts(data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> unlockWithExts(final T data, final E exts, final long page, final long size, final long totalElements) {
+        return OkUnlock.unlockWithExts(data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @param msg  自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> unlockWithExts(final T data, final E exts, final String msg) {
+        return OkUnlock.unlockWithExts(data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> unlockWithExts(final T data, final E exts, final long totalElements, final String msg) {
+        return OkUnlock.unlockWithExts(data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> unlockWithExts(final T data, final E exts, final long page, final long size, final long totalElements,
+        final String msg) {
+        return OkUnlock.unlockWithExts(data, exts, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> unlockWithSercExts(final long serviceCode, final T data, final E exts) {
+        return OkUnlock.unlockWithSercExts(serviceCode, data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> unlockWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements) {
+        return OkUnlock.unlockWithSercExts(serviceCode, data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> unlockWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        final long totalElements) {
+        return OkUnlock.unlockWithSercExts(serviceCode, data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @param msg         自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> unlockWithSercExts(final long serviceCode, final T data, final E exts, final String msg) {
+        return OkUnlock.unlockWithSercExts(serviceCode, data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> unlockWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements, final String msg) {
+        return OkUnlock.unlockWithSercExts(serviceCode, data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> unlockWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        long totalElements, final String msg) {
+        return OkUnlock.unlockWithSercExts(serviceCode, data, exts, page, size, totalElements, msg);
+    }
+
+    /* ----------------------------------------------------- */
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T> 数据内容类型
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> send() {
+        return OkSend.send();
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> send(final T data) {
+        return OkSend.send(data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> send(final T data, final long totalElements) {
+        return OkSend.send(data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> send(final T data, final long page, final long size, final long totalElements) {
+        return OkSend.send(data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @param msg  自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> send(final T data, final String msg) {
+        return OkSend.send(data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> send(final T data, final long totalElements, final String msg) {
+        return OkSend.send(data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> send(final T data, final long page, final long size, final long totalElements, final String msg) {
+        return OkSend.send(data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> sendWithSerc(final long serviceCode) {
+        return OkSend.sendWithSerc(serviceCode);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> sendWithSerc(final long serviceCode, final T data) {
+        return OkSend.sendWithSerc(serviceCode, data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> sendWithSerc(final long serviceCode, final T data, final long totalElements) {
+        return OkSend.sendWithSerc(serviceCode, data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> sendWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements) {
+        return OkSend.sendWithSerc(serviceCode, data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param msg         自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> sendWithSerc(final long serviceCode, final T data, final String msg) {
+        return OkSend.sendWithSerc(serviceCode, data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> sendWithSerc(final long serviceCode, final T data, final long totalElements, final String msg) {
+        return OkSend.sendWithSerc(serviceCode, data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> sendWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements,
+        final String msg) {
+        return OkSend.sendWithSerc(serviceCode, data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> sendWithExts(final T data, final E exts) {
+        return OkSend.sendWithExts(data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> sendWithExts(final T data, final E exts, final long totalElements) {
+        return OkSend.sendWithExts(data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> sendWithExts(final T data, final E exts, final long page, final long size, final long totalElements) {
+        return OkSend.sendWithExts(data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @param msg  自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> sendWithExts(final T data, final E exts, final String msg) {
+        return OkSend.sendWithExts(data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> sendWithExts(final T data, final E exts, final long totalElements, final String msg) {
+        return OkSend.sendWithExts(data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> sendWithExts(final T data, final E exts, final long page, final long size, final long totalElements, final String msg) {
+        return OkSend.sendWithExts(data, exts, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> sendWithSercExts(final long serviceCode, final T data, final E exts) {
+        return OkSend.sendWithSercExts(serviceCode, data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> sendWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements) {
+        return OkSend.sendWithSercExts(serviceCode, data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> sendWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        final long totalElements) {
+        return OkSend.sendWithSercExts(serviceCode, data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @param msg         自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> sendWithSercExts(final long serviceCode, final T data, final E exts, final String msg) {
+        return OkSend.sendWithSercExts(serviceCode, data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> sendWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements, final String msg) {
+        return OkSend.sendWithSercExts(serviceCode, data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> sendWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        long totalElements, final String msg) {
+        return OkSend.sendWithSercExts(serviceCode, data, exts, page, size, totalElements, msg);
+    }
+
+    /* ----------------------------------------------------- */
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T> 数据内容类型
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> approve() {
+        return OkApprove.approve();
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> approve(final T data) {
+        return OkApprove.approve(data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> approve(final T data, final long totalElements) {
+        return OkApprove.approve(data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> approve(final T data, final long page, final long size, final long totalElements) {
+        return OkApprove.approve(data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @param msg  自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> approve(final T data, final String msg) {
+        return OkApprove.approve(data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> approve(final T data, final long totalElements, final String msg) {
+        return OkApprove.approve(data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> approve(final T data, final long page, final long size, final long totalElements, final String msg) {
+        return OkApprove.approve(data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> approveWithSerc(final long serviceCode) {
+        return OkApprove.approveWithSerc(serviceCode);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> approveWithSerc(final long serviceCode, final T data) {
+        return OkApprove.approveWithSerc(serviceCode, data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> approveWithSerc(final long serviceCode, final T data, final long totalElements) {
+        return OkApprove.approveWithSerc(serviceCode, data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> approveWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements) {
+        return OkApprove.approveWithSerc(serviceCode, data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param msg         自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> approveWithSerc(final long serviceCode, final T data, final String msg) {
+        return OkApprove.approveWithSerc(serviceCode, data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> approveWithSerc(final long serviceCode, final T data, final long totalElements, final String msg) {
+        return OkApprove.approveWithSerc(serviceCode, data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> approveWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements,
+        final String msg) {
+        return OkApprove.approveWithSerc(serviceCode, data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> approveWithExts(final T data, final E exts) {
+        return OkApprove.approveWithExts(data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> approveWithExts(final T data, final E exts, final long totalElements) {
+        return OkApprove.approveWithExts(data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> approveWithExts(final T data, final E exts, final long page, final long size, final long totalElements) {
+        return OkApprove.approveWithExts(data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @param msg  自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> approveWithExts(final T data, final E exts, final String msg) {
+        return OkApprove.approveWithExts(data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> approveWithExts(final T data, final E exts, final long totalElements, final String msg) {
+        return OkApprove.approveWithExts(data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> approveWithExts(final T data, final E exts, final long page, final long size, final long totalElements,
+        final String msg) {
+        return OkApprove.approveWithExts(data, exts, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> approveWithSercExts(final long serviceCode, final T data, final E exts) {
+        return OkApprove.approveWithSercExts(serviceCode, data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> approveWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements) {
+        return OkApprove.approveWithSercExts(serviceCode, data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> approveWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        final long totalElements) {
+        return OkApprove.approveWithSercExts(serviceCode, data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @param msg         自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> approveWithSercExts(final long serviceCode, final T data, final E exts, final String msg) {
+        return OkApprove.approveWithSercExts(serviceCode, data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> approveWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements, final String msg) {
+        return OkApprove.approveWithSercExts(serviceCode, data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> approveWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        long totalElements, final String msg) {
+        return OkApprove.approveWithSercExts(serviceCode, data, exts, page, size, totalElements, msg);
+    }
+
+    /* ----------------------------------------------------- */
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T> 数据内容类型
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> reject() {
+        return OkReject.reject();
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> reject(final T data) {
+        return OkReject.reject(data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> reject(final T data, final long totalElements) {
+        return OkReject.reject(data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> reject(final T data, final long page, final long size, final long totalElements) {
+        return OkReject.reject(data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @param msg  自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> reject(final T data, final String msg) {
+        return OkReject.reject(data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> reject(final T data, final long totalElements, final String msg) {
+        return OkReject.reject(data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> reject(final T data, final long page, final long size, final long totalElements, final String msg) {
+        return OkReject.reject(data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> rejectWithSerc(final long serviceCode) {
+        return OkReject.rejectWithSerc(serviceCode);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> rejectWithSerc(final long serviceCode, final T data) {
+        return OkReject.rejectWithSerc(serviceCode, data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> rejectWithSerc(final long serviceCode, final T data, final long totalElements) {
+        return OkReject.rejectWithSerc(serviceCode, data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> rejectWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements) {
+        return OkReject.rejectWithSerc(serviceCode, data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param msg         自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> rejectWithSerc(final long serviceCode, final T data, final String msg) {
+        return OkReject.rejectWithSerc(serviceCode, data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> rejectWithSerc(final long serviceCode, final T data, final long totalElements, final String msg) {
+        return OkReject.rejectWithSerc(serviceCode, data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> rejectWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements,
+        final String msg) {
+        return OkReject.rejectWithSerc(serviceCode, data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> rejectWithExts(final T data, final E exts) {
+        return OkReject.rejectWithExts(data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> rejectWithExts(final T data, final E exts, final long totalElements) {
+        return OkReject.rejectWithExts(data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> rejectWithExts(final T data, final E exts, final long page, final long size, final long totalElements) {
+        return OkReject.rejectWithExts(data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @param msg  自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> rejectWithExts(final T data, final E exts, final String msg) {
+        return OkReject.rejectWithExts(data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> rejectWithExts(final T data, final E exts, final long totalElements, final String msg) {
+        return OkReject.rejectWithExts(data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> rejectWithExts(final T data, final E exts, final long page, final long size, final long totalElements,
+        final String msg) {
+        return OkReject.rejectWithExts(data, exts, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> rejectWithSercExts(final long serviceCode, final T data, final E exts) {
+        return OkReject.rejectWithSercExts(serviceCode, data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> rejectWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements) {
+        return OkReject.rejectWithSercExts(serviceCode, data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> rejectWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        final long totalElements) {
+        return OkReject.rejectWithSercExts(serviceCode, data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @param msg         自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> rejectWithSercExts(final long serviceCode, final T data, final E exts, final String msg) {
+        return OkReject.rejectWithSercExts(serviceCode, data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> rejectWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements, final String msg) {
+        return OkReject.rejectWithSercExts(serviceCode, data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> rejectWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        long totalElements, final String msg) {
+        return OkReject.rejectWithSercExts(serviceCode, data, exts, page, size, totalElements, msg);
+    }
+
+    /* ----------------------------------------------------- */
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T> 数据内容类型
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> load() {
+        return OkLoad.load();
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> load(final T data) {
+        return OkLoad.load(data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> load(final T data, final long totalElements) {
+        return OkLoad.load(data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> load(final T data, final long page, final long size, final long totalElements) {
+        return OkLoad.load(data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @param msg  自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> load(final T data, final String msg) {
+        return OkLoad.load(data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> load(final T data, final long totalElements, final String msg) {
+        return OkLoad.load(data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> load(final T data, final long page, final long size, final long totalElements, final String msg) {
+        return OkLoad.load(data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> loadWithSerc(final long serviceCode) {
+        return OkLoad.loadWithSerc(serviceCode);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> loadWithSerc(final long serviceCode, final T data) {
+        return OkLoad.loadWithSerc(serviceCode, data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> loadWithSerc(final long serviceCode, final T data, final long totalElements) {
+        return OkLoad.loadWithSerc(serviceCode, data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> loadWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements) {
+        return OkLoad.loadWithSerc(serviceCode, data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param msg         自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> loadWithSerc(final long serviceCode, final T data, final String msg) {
+        return OkLoad.loadWithSerc(serviceCode, data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> loadWithSerc(final long serviceCode, final T data, final long totalElements, final String msg) {
+        return OkLoad.loadWithSerc(serviceCode, data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> loadWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements,
+        final String msg) {
+        return OkLoad.loadWithSerc(serviceCode, data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> loadWithExts(final T data, final E exts) {
+        return OkLoad.loadWithExts(data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> loadWithExts(final T data, final E exts, final long totalElements) {
+        return OkLoad.loadWithExts(data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> loadWithExts(final T data, final E exts, final long page, final long size, final long totalElements) {
+        return OkLoad.loadWithExts(data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @param msg  自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> loadWithExts(final T data, final E exts, final String msg) {
+        return OkLoad.loadWithExts(data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> loadWithExts(final T data, final E exts, final long totalElements, final String msg) {
+        return OkLoad.loadWithExts(data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> loadWithExts(final T data, final E exts, final long page, final long size, final long totalElements, final String msg) {
+        return OkLoad.loadWithExts(data, exts, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> loadWithSercExts(final long serviceCode, final T data, final E exts) {
+        return OkLoad.loadWithSercExts(serviceCode, data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> loadWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements) {
+        return OkLoad.loadWithSercExts(serviceCode, data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> loadWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        final long totalElements) {
+        return OkLoad.loadWithSercExts(serviceCode, data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @param msg         自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> loadWithSercExts(final long serviceCode, final T data, final E exts, final String msg) {
+        return OkLoad.loadWithSercExts(serviceCode, data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> loadWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements, final String msg) {
+        return OkLoad.loadWithSercExts(serviceCode, data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> loadWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        long totalElements, final String msg) {
+        return OkLoad.loadWithSercExts(serviceCode, data, exts, page, size, totalElements, msg);
+    }
+
+    /* ----------------------------------------------------- */
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T> 数据内容类型
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> export() {
+        return OkExport.export();
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> export(final T data) {
+        return OkExport.export(data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> export(final T data, final long totalElements) {
+        return OkExport.export(data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> export(final T data, final long page, final long size, final long totalElements) {
+        return OkExport.export(data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @param msg  自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> export(final T data, final String msg) {
+        return OkExport.export(data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> export(final T data, final long totalElements, final String msg) {
+        return OkExport.export(data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> export(final T data, final long page, final long size, final long totalElements, final String msg) {
+        return OkExport.export(data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> exportWithSerc(final long serviceCode) {
+        return OkExport.exportWithSerc(serviceCode);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> exportWithSerc(final long serviceCode, final T data) {
+        return OkExport.exportWithSerc(serviceCode, data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> exportWithSerc(final long serviceCode, final T data, final long totalElements) {
+        return OkExport.exportWithSerc(serviceCode, data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> exportWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements) {
+        return OkExport.exportWithSerc(serviceCode, data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param msg         自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> exportWithSerc(final long serviceCode, final T data, final String msg) {
+        return OkExport.exportWithSerc(serviceCode, data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> exportWithSerc(final long serviceCode, final T data, final long totalElements, final String msg) {
+        return OkExport.exportWithSerc(serviceCode, data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> exportWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements,
+        final String msg) {
+        return OkExport.exportWithSerc(serviceCode, data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> exportWithExts(final T data, final E exts) {
+        return OkExport.exportWithExts(data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> exportWithExts(final T data, final E exts, final long totalElements) {
+        return OkExport.exportWithExts(data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> exportWithExts(final T data, final E exts, final long page, final long size, final long totalElements) {
+        return OkExport.exportWithExts(data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @param msg  自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> exportWithExts(final T data, final E exts, final String msg) {
+        return OkExport.exportWithExts(data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> exportWithExts(final T data, final E exts, final long totalElements, final String msg) {
+        return OkExport.exportWithExts(data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> exportWithExts(final T data, final E exts, final long page, final long size, final long totalElements,
+        final String msg) {
+        return OkExport.exportWithExts(data, exts, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> exportWithSercExts(final long serviceCode, final T data, final E exts) {
+        return OkExport.exportWithSercExts(serviceCode, data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> exportWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements) {
+        return OkExport.exportWithSercExts(serviceCode, data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> exportWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        final long totalElements) {
+        return OkExport.exportWithSercExts(serviceCode, data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @param msg         自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> exportWithSercExts(final long serviceCode, final T data, final E exts, final String msg) {
+        return OkExport.exportWithSercExts(serviceCode, data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> exportWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements, final String msg) {
+        return OkExport.exportWithSercExts(serviceCode, data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> exportWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        long totalElements, final String msg) {
+        return OkExport.exportWithSercExts(serviceCode, data, exts, page, size, totalElements, msg);
+    }
+
+    /* ----------------------------------------------------- */
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T> 数据内容类型
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> archive() {
+        return OkArchive.archive();
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> archive(final T data) {
+        return OkArchive.archive(data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> archive(final T data, final long totalElements) {
+        return OkArchive.archive(data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> archive(final T data, final long page, final long size, final long totalElements) {
+        return OkArchive.archive(data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @param msg  自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> archive(final T data, final String msg) {
+        return OkArchive.archive(data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> archive(final T data, final long totalElements, final String msg) {
+        return OkArchive.archive(data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> archive(final T data, final long page, final long size, final long totalElements, final String msg) {
+        return OkArchive.archive(data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> archiveWithSerc(final long serviceCode) {
+        return OkArchive.archiveWithSerc(serviceCode);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> archiveWithSerc(final long serviceCode, final T data) {
+        return OkArchive.archiveWithSerc(serviceCode, data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> archiveWithSerc(final long serviceCode, final T data, final long totalElements) {
+        return OkArchive.archiveWithSerc(serviceCode, data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> archiveWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements) {
+        return OkArchive.archiveWithSerc(serviceCode, data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param msg         自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> archiveWithSerc(final long serviceCode, final T data, final String msg) {
+        return OkArchive.archiveWithSerc(serviceCode, data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> archiveWithSerc(final long serviceCode, final T data, final long totalElements, final String msg) {
+        return OkArchive.archiveWithSerc(serviceCode, data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> archiveWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements,
+        final String msg) {
+        return OkArchive.archiveWithSerc(serviceCode, data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> archiveWithExts(final T data, final E exts) {
+        return OkArchive.archiveWithExts(data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> archiveWithExts(final T data, final E exts, final long totalElements) {
+        return OkArchive.archiveWithExts(data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> archiveWithExts(final T data, final E exts, final long page, final long size, final long totalElements) {
+        return OkArchive.archiveWithExts(data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @param msg  自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> archiveWithExts(final T data, final E exts, final String msg) {
+        return OkArchive.archiveWithExts(data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> archiveWithExts(final T data, final E exts, final long totalElements, final String msg) {
+        return OkArchive.archiveWithExts(data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> archiveWithExts(final T data, final E exts, final long page, final long size, final long totalElements,
+        final String msg) {
+        return OkArchive.archiveWithExts(data, exts, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> archiveWithSercExts(final long serviceCode, final T data, final E exts) {
+        return OkArchive.archiveWithSercExts(serviceCode, data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> archiveWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements) {
+        return OkArchive.archiveWithSercExts(serviceCode, data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> archiveWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        final long totalElements) {
+        return OkArchive.archiveWithSercExts(serviceCode, data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @param msg         自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> archiveWithSercExts(final long serviceCode, final T data, final E exts, final String msg) {
+        return OkArchive.archiveWithSercExts(serviceCode, data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> archiveWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements, final String msg) {
+        return OkArchive.archiveWithSercExts(serviceCode, data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> archiveWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        long totalElements, final String msg) {
+        return OkArchive.archiveWithSercExts(serviceCode, data, exts, page, size, totalElements, msg);
+    }
+
+    /* ----------------------------------------------------- */
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T> 数据内容类型
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> cancel() {
+        return OkCancel.cancel();
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> cancel(final T data) {
+        return OkCancel.cancel(data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> cancel(final T data, final long totalElements) {
+        return OkCancel.cancel(data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> cancel(final T data, final long page, final long size, final long totalElements) {
+        return OkCancel.cancel(data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param data 数据内容
+     * @param msg  自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> cancel(final T data, final String msg) {
+        return OkCancel.cancel(data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> cancel(final T data, final long totalElements, final String msg) {
+        return OkCancel.cancel(data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> cancel(final T data, final long page, final long size, final long totalElements, final String msg) {
+        return OkCancel.cancel(data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> cancelWithSerc(final long serviceCode) {
+        return OkCancel.cancelWithSerc(serviceCode);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> cancelWithSerc(final long serviceCode, final T data) {
+        return OkCancel.cancelWithSerc(serviceCode, data);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> cancelWithSerc(final long serviceCode, final T data, final long totalElements) {
+        return OkCancel.cancelWithSerc(serviceCode, data, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> cancelWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements) {
+        return OkCancel.cancelWithSerc(serviceCode, data, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param msg         自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> cancelWithSerc(final long serviceCode, final T data, final String msg) {
+        return OkCancel.cancelWithSerc(serviceCode, data, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> cancelWithSerc(final long serviceCode, final T data, final long totalElements, final String msg) {
+        return OkCancel.cancelWithSerc(serviceCode, data, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return SimpleResponse&lt;T&gt;
+     */
+    public static <T> SimpleResponse<T> cancelWithSerc(final long serviceCode, final T data, final long page, final long size, final long totalElements,
+        final String msg) {
+        return OkCancel.cancelWithSerc(serviceCode, data, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> cancelWithExts(final T data, final E exts) {
+        return OkCancel.cancelWithExts(data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> cancelWithExts(final T data, final E exts, final long totalElements) {
+        return OkCancel.cancelWithExts(data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> cancelWithExts(final T data, final E exts, final long page, final long size, final long totalElements) {
+        return OkCancel.cancelWithExts(data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>  数据内容类型
+     * @param <E>  扩展内容类型
+     * @param data 数据内容
+     * @param exts 扩展内容
+     * @param msg  自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> cancelWithExts(final T data, final E exts, final String msg) {
+        return OkCancel.cancelWithExts(data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> cancelWithExts(final T data, final E exts, final long totalElements, final String msg) {
+        return OkCancel.cancelWithExts(data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> cancelWithExts(final T data, final E exts, final long page, final long size, final long totalElements,
+        final String msg) {
+        return OkCancel.cancelWithExts(data, exts, page, size, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> cancelWithSercExts(final long serviceCode, final T data, final E exts) {
+        return OkCancel.cancelWithSercExts(serviceCode, data, exts);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> cancelWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements) {
+        return OkCancel.cancelWithSercExts(serviceCode, data, exts, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> cancelWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        final long totalElements) {
+        return OkCancel.cancelWithSercExts(serviceCode, data, exts, page, size, totalElements);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>         数据内容类型
+     * @param <E>         扩展内容类型
+     * @param serviceCode 自定义业务编码
+     * @param data        数据内容
+     * @param exts        扩展内容
+     * @param msg         自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> cancelWithSercExts(final long serviceCode, final T data, final E exts, final String msg) {
+        return OkCancel.cancelWithSercExts(serviceCode, data, exts, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> cancelWithSercExts(final long serviceCode, final T data, final E exts, final long totalElements, final String msg) {
+        return OkCancel.cancelWithSercExts(serviceCode, data, exts, totalElements, msg);
+    }
+
+    /**
+     * 创建应答信息.
+     * 
+     * @param <T>           数据内容类型
+     * @param <E>           扩展内容类型
+     * @param serviceCode   自定义业务编码
+     * @param data          数据内容
+     * @param exts          扩展内容
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     * @param msg           自定义提示内容
+     * @return Response&lt;T, E&gt;
+     */
+    public static <T, E> Response<T, E> cancelWithSercExts(final long serviceCode, final T data, final E exts, final long page, final long size,
+        long totalElements, final String msg) {
+        return OkCancel.cancelWithSercExts(serviceCode, data, exts, page, size, totalElements, msg);
     }
 
     /* ----------------------------------------------------- */

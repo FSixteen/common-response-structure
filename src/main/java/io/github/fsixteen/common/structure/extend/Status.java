@@ -108,6 +108,50 @@ public interface Status {
     public static final Supplier<StatusInterface> EXISTED_ERROR = () -> bitOr(Type.EXISTED, Vali.ERROR, Type.EXISTED.msg());
     /** 数据已存在成功. */
     public static final Supplier<StatusInterface> EXISTED_SUCCESS = () -> bitOr(Type.EXISTED, Vali.SUCCESS, Type.EXISTED.msg());
+    /** 启用失败. */
+    public static final Supplier<StatusInterface> ENABLE_ERROR = () -> bitOr(Type.ENABLE, Vali.ERROR, Type.ENABLE.msg());
+    /** 启用成功. */
+    public static final Supplier<StatusInterface> ENABLE_SUCCESS = () -> bitOr(Type.ENABLE, Vali.SUCCESS, Type.ENABLE.msg());
+    /** 禁用失败. */
+    public static final Supplier<StatusInterface> DISABLE_ERROR = () -> bitOr(Type.DISABLE, Vali.ERROR, Type.DISABLE.msg());
+    /** 禁用成功. */
+    public static final Supplier<StatusInterface> DISABLE_SUCCESS = () -> bitOr(Type.DISABLE, Vali.SUCCESS, Type.DISABLE.msg());
+    /** 锁定失败. */
+    public static final Supplier<StatusInterface> LOCK_ERROR = () -> bitOr(Type.LOCK, Vali.ERROR, Type.LOCK.msg());
+    /** 锁定成功. */
+    public static final Supplier<StatusInterface> LOCK_SUCCESS = () -> bitOr(Type.LOCK, Vali.SUCCESS, Type.LOCK.msg());
+    /** 解锁失败. */
+    public static final Supplier<StatusInterface> UNLOCK_ERROR = () -> bitOr(Type.UNLOCK, Vali.ERROR, Type.UNLOCK.msg());
+    /** 解锁成功. */
+    public static final Supplier<StatusInterface> UNLOCK_SUCCESS = () -> bitOr(Type.UNLOCK, Vali.SUCCESS, Type.UNLOCK.msg());
+    /** 发送失败. */
+    public static final Supplier<StatusInterface> SEND_ERROR = () -> bitOr(Type.SEND, Vali.ERROR, Type.SEND.msg());
+    /** 发送成功. */
+    public static final Supplier<StatusInterface> SEND_SUCCESS = () -> bitOr(Type.SEND, Vali.SUCCESS, Type.SEND.msg());
+    /** 审批失败. */
+    public static final Supplier<StatusInterface> APPROVE_ERROR = () -> bitOr(Type.APPROVE, Vali.ERROR, Type.APPROVE.msg());
+    /** 审批成功. */
+    public static final Supplier<StatusInterface> APPROVE_SUCCESS = () -> bitOr(Type.APPROVE, Vali.SUCCESS, Type.APPROVE.msg());
+    /** 驳回失败. */
+    public static final Supplier<StatusInterface> REJECT_ERROR = () -> bitOr(Type.REJECT, Vali.ERROR, Type.REJECT.msg());
+    /** 驳回成功. */
+    public static final Supplier<StatusInterface> REJECT_SUCCESS = () -> bitOr(Type.REJECT, Vali.SUCCESS, Type.REJECT.msg());
+    /** 导入失败. */
+    public static final Supplier<StatusInterface> LOAD_ERROR = () -> bitOr(Type.LOAD, Vali.ERROR, Type.LOAD.msg());
+    /** 导入成功. */
+    public static final Supplier<StatusInterface> LOAD_SUCCESS = () -> bitOr(Type.LOAD, Vali.SUCCESS, Type.LOAD.msg());
+    /** 导出失败. */
+    public static final Supplier<StatusInterface> EXPORT_ERROR = () -> bitOr(Type.EXPORT, Vali.ERROR, Type.EXPORT.msg());
+    /** 导出成功. */
+    public static final Supplier<StatusInterface> EXPORT_SUCCESS = () -> bitOr(Type.EXPORT, Vali.SUCCESS, Type.EXPORT.msg());
+    /** 归档失败. */
+    public static final Supplier<StatusInterface> ARCHIVE_ERROR = () -> bitOr(Type.ARCHIVE, Vali.ERROR, Type.ARCHIVE.msg());
+    /** 归档成功. */
+    public static final Supplier<StatusInterface> ARCHIVE_SUCCESS = () -> bitOr(Type.ARCHIVE, Vali.SUCCESS, Type.ARCHIVE.msg());
+    /** 取消失败. */
+    public static final Supplier<StatusInterface> CANCEL_ERROR = () -> bitOr(Type.CANCEL, Vali.ERROR, Type.CANCEL.msg());
+    /** 取消成功. */
+    public static final Supplier<StatusInterface> CANCEL_SUCCESS = () -> bitOr(Type.CANCEL, Vali.SUCCESS, Type.CANCEL.msg());
     /** 其他失败. */
     public static final Supplier<StatusInterface> OTHERS_ERROR = () -> bitOr(Type.OTHERS, Vali.ERROR);
     /** 其他成功. */

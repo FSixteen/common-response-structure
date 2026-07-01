@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>README.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="common-response-structure">Common Response Structure</h1>
+<p>数据交互结构标准化库 —— 基于 64 位位运算状态码的统一应答框架.</p>
+<h2 id="%E7%9B%AE%E5%BD%95">目录</h2>
+<ul>
+<li><a href="#common-response-structure">Common Response Structure</a>
+<ul>
+<li><a href="#%E7%9B%AE%E5%BD%95">目录</a></li>
+<li><a href="#%E9%A1%B9%E7%9B%AE%E7%AE%80%E4%BB%8B">项目简介</a></li>
+<li><a href="#%E4%BA%A4%E4%BA%92%E7%BB%93%E6%9E%84%E8%AF%B4%E6%98%8E">交互结构说明</a>
+<ul>
+<li><a href="#%E8%AF%B7%E6%B1%82">请求</a></li>
+<li><a href="#%E5%BA%94%E7%AD%94">应答</a></li>
+</ul>
+</li>
+<li><a href="#%E7%8A%B6%E6%80%81%E7%A0%81%E7%BC%96%E7%A0%81%E7%BB%93%E6%9E%84">状态码编码结构</a>
+<ul>
+<li><a href="#%E4%BD%8D%E5%B8%83%E5%B1%80%E8%AF%B4%E6%98%8E">位布局说明</a></li>
+<li><a href="#%E4%BD%8D%E8%BF%90%E7%AE%97%E5%85%AC%E5%BC%8F">位运算公式</a></li>
+</ul>
+</li>
+<li><a href="#%E6%9C%89%E6%95%88%E6%80%A7%E5%AD%97%E5%85%B8-vali">有效性字典 (Vali)</a></li>
+<li><a href="#%E6%93%8D%E4%BD%9C%E5%88%86%E7%B1%BB%E6%9E%9A%E4%B8%BE-type">操作分类枚举 (Type)</a></li>
+<li><a href="#%E9%A1%B9%E7%9B%AE%E7%BC%96%E7%A0%81%E9%85%8D%E7%BD%AE">项目编码配置</a>
+<ul>
+<li><a href="#%E8%AF%BB%E5%8F%96%E4%BC%98%E5%85%88%E7%BA%A7">读取优先级</a></li>
+<li><a href="#%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B">配置示例</a></li>
+</ul>
+</li>
+<li><a href="#%E7%8A%B6%E6%80%81%E6%A0%87%E8%AF%86%E6%8E%A5%E5%8F%A3-status">状态标识接口 (Status)</a>
+<ul>
+<li><a href="#statusinterface">StatusInterface</a></li>
+<li><a href="#%E9%A2%84%E5%AE%9A%E4%B9%89%E4%BE%9B%E5%BA%94%E5%95%86">预定义供应商</a></li>
+<li><a href="#bitor-%E6%96%B9%E6%B3%95">bitOr 方法</a></li>
+</ul>
+</li>
+<li><a href="#%E6%A0%B8%E5%BF%83%E6%95%B0%E6%8D%AE%E7%B1%BB">核心数据类</a>
+<ul>
+<li><a href="#response">Response</a></li>
+<li><a href="#simpleresponse">SimpleResponse</a></li>
+<li><a href="#meta">Meta</a></li>
+<li><a href="#pageinfo">PageInfo</a></li>
+<li><a href="#pagerequest">PageRequest</a></li>
+</ul>
+</li>
+<li><a href="#%E5%BA%94%E7%AD%94%E5%B7%A5%E5%8E%82-ok--err">应答工厂 (Ok / Err)</a>
+<ul>
+<li><a href="#response-%E5%BF%AB%E6%8D%B7%E6%96%B9%E6%B3%95">Response 快捷方法</a></li>
+<li><a href="#ok-%E6%89%A9%E5%B1%95%E5%B7%A5%E5%8E%82">Ok 扩展工厂</a></li>
+<li><a href="#err-%E6%89%A9%E5%B1%95%E5%B7%A5%E5%8E%82">Err 扩展工厂</a></li>
+<li><a href="#%E6%96%B9%E6%B3%95%E5%AE%B6%E6%97%8F%E8%AF%B4%E6%98%8E">方法家族说明</a></li>
+</ul>
+</li>
+<li><a href="#%E5%BC%95%E5%85%A5%E6%96%B9%E5%BC%8F">引入方式</a></li>
+<li><a href="#%E4%BD%BF%E7%94%A8%E7%A4%BA%E4%BE%8B">使用示例</a>
+<ul>
+<li><a href="#%E5%88%86%E9%A1%B5%E8%AF%B7%E6%B1%82">分页请求</a></li>
+<li><a href="#%E5%BF%AB%E9%80%9F%E5%BA%94%E7%AD%94">快速应答</a></li>
+<li><a href="#%E6%89%A9%E5%B1%95%E5%BA%94%E7%AD%94">扩展应答</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="%E9%A1%B9%E7%9B%AE%E7%AE%80%E4%BB%8B">项目简介</h2>
+<p><code>common-response-structure</code> 是一个轻量级 Java 库，为 API 服务提供标准化的数据交互结构.核心设计基于 <strong>64 位位运算状态码</strong>，将有效性（成功/失败）、操作类型（CRUD/登录/权限等）、项目编码和自定义业务编码编码到一个 long 型状态码中，同时提供丰富的应答工厂方法（Ok / Err）快速构建统一响应.</p>
+<h2 id="%E4%BA%A4%E4%BA%92%E7%BB%93%E6%9E%84%E8%AF%B4%E6%98%8E">交互结构说明</h2>
+<h3 id="%E8%AF%B7%E6%B1%82">请求</h3>
+<ul>
+<li>固定分页请求参数
+<ul>
+<li>
+<p>详见 <a href="./src/main/java/io/github/fsixteen/common/structure/PageRequest.java">PageRequest</a></p>
+<pre class="hljs"><code><div>{
+    page: long, <span class="hljs-comment">// 当前页位置(从0计), 默认为0</span>
+    size: long, <span class="hljs-comment">// 当前页内容(记录)数, 默认为10</span>
+    ...: ... <span class="hljs-comment">// 继承后的其他扩展内容</span>
+}
+</div></code></pre>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="%E5%BA%94%E7%AD%94">应答</h3>
+<ul>
+<li>固定应答数据结构
+<ul>
+<li>
+<p>详见 <a href="./src/main/java/io/github/fsixteen/common/structure/Response.java">Response</a></p>
+<ul>
+<li><code>T</code> : 数据内容泛型</li>
+<li><code>E</code> : 扩展内容泛型</li>
+</ul>
+<pre class="hljs"><code><div>{
+    code: long,  <span class="hljs-comment">// long 64位状态码</span>
+    msg: String, <span class="hljs-comment">// String 描述信息</span>
+    meta: {      <span class="hljs-comment">// 元数据信息(可为null)</span>
+        data: T, <span class="hljs-comment">// T 数据内容</span>
+        exts: E, <span class="hljs-comment">// E 扩展内容</span>
+        page: {  <span class="hljs-comment">// 分页信息(可为null)</span>
+            first: <span class="hljs-literal">true</span>, <span class="hljs-comment">// boolean 是否首页</span>
+            last: <span class="hljs-literal">true</span>,  <span class="hljs-comment">// boolean 是否尾页</span>
+            page: <span class="hljs-number">0</span>,  <span class="hljs-comment">// long 当前页位置(从0计)</span>
+            size: <span class="hljs-number">10</span>, <span class="hljs-comment">// long 当前页内容(记录)数</span>
+            sizeOfElements: <span class="hljs-number">1</span>, <span class="hljs-comment">// long 当前页实际记录数</span>
+            totalElements: <span class="hljs-number">1</span>,  <span class="hljs-comment">// long 总记录数</span>
+            totalPages: <span class="hljs-number">1</span>,     <span class="hljs-comment">// long 总分页数</span>
+        }
+    }
+    total: <span class="hljs-number">0</span> <span class="hljs-comment">// Long 总记录数, 等价于 meta.page.totalElements 的快捷值</span>
+}
+</div></code></pre>
+<blockquote>
+<p>注意: <code>meta</code> 和 <code>total</code> 均可为 null.纯状态应答（无数据、无分页）时仅返回 <code>code</code> 和 <code>msg</code> 两个字段.</p>
+</blockquote>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="%E7%8A%B6%E6%80%81%E7%A0%81%E7%BC%96%E7%A0%81%E7%BB%93%E6%9E%84">状态码编码结构</h2>
+<p>状态码使用 <code>long</code>（64 位）空间，通过位运算将多个维度的信息编码到一个数值中.</p>
+<h3 id="%E4%BD%8D%E5%B8%83%E5%B1%80%E8%AF%B4%E6%98%8E">位布局说明</h3>
+<p>详见 <a href="./src/main/java/io/github/fsixteen/common/structure/constants/Constant.java">Constant.java</a> 定义的常量.</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>位范围</th>
+<th>位数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vali</strong> (有效性)</td>
+<td>Bits 0-1</td>
+<td>2</td>
+<td>错误(0) / 成功(1)</td>
+</tr>
+<tr>
+<td><strong>Type</strong> (操作分类)</td>
+<td>Bits 2-9</td>
+<td>8</td>
+<td>28 种操作类型（见 Type 枚举）</td>
+</tr>
+<tr>
+<td><strong>Proj</strong> (项目编码)</td>
+<td>Bits 10-21</td>
+<td>12</td>
+<td>项目编码，通过 <code>ProjectUtils</code> 读取配置获得</td>
+</tr>
+<tr>
+<td><strong>Buss</strong> (自定义业务编码)</td>
+<td>Bits 22-51</td>
+<td>30</td>
+<td>由调用方通过 <code>serviceCode</code> 参数指定（最多 2^30 个值）</td>
+</tr>
+</tbody>
+</table>
+<p>可视化布局:</p>
+<pre class="hljs"><code><div>63                   22_21         10_9         2_1     0
++----------------------+-------------+-----------+------+
+|      BUSS(30)        |  PROJ(12)   |  TYPE(8)  | VALI |
++----------------------+-------------+-----------+------+
+</div></code></pre>
+<h3 id="%E4%BD%8D%E8%BF%90%E7%AE%97%E5%85%AC%E5%BC%8F">位运算公式</h3>
+<p>核心计算逻辑位于 <a href="./src/main/java/io/github/fsixteen/common/structure/extend/Status.java">Status.java</a> 的 <code>bitOr</code> 方法:</p>
+<pre class="hljs"><code><div>code = (serviceCode &lt;&lt; <span class="hljs-number">22</span>) | PROJECT_CODE | vali.code() | type.code()
+</div></code></pre>
+<p>其中 <code>PROJECT_CODE</code> 在 <code>Status</code> 接口类加载时通过 <code>ProjectUtils.getProjectCode()</code> 初始化一次，之后的调用共享该值.</p>
+<p><code>PROJECT_CODE</code> 的值若指定, 需要保证后 10 位为 0, 或结合实际需求进行修正.</p>
+<h2 id="%E6%9C%89%E6%95%88%E6%80%A7%E5%AD%97%E5%85%B8-vali">有效性字典 (Vali)</h2>
+<p>枚举定义于 <a href="./src/main/java/io/github/fsixteen/common/structure/extend/Vali.java">Vali.java</a>，占用最低 2 位空间.</p>
+<table>
+<thead>
+<tr>
+<th>枚举常量</th>
+<th>位值</th>
+<th>提示语</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ERROR</td>
+<td>00</td>
+<td>错误</td>
+</tr>
+<tr>
+<td>SUCCESS</td>
+<td>01</td>
+<td>成功</td>
+</tr>
+</tbody>
+</table>
+<p>Vali 与 Type 组合时，消息拼接格式为 <code>type.msg() + vali.msg()</code>，例如 <code>&quot;添加成功&quot;</code>、<code>&quot;删除失败&quot;</code>.</p>
+<h2 id="%E6%93%8D%E4%BD%9C%E5%88%86%E7%B1%BB%E6%9E%9A%E4%B8%BE-type">操作分类枚举 (Type)</h2>
+<p>枚举定义于 <a href="./src/main/java/io/github/fsixteen/common/structure/extend/Type.java">Type.java</a>，占用 8 位空间，每个枚举值步长为 <code>1 &lt;&lt; 2 = 4</code>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>枚举常量</th>
+<th>消息</th>
+<th>典型使用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>GENERAL</td>
+<td>操作</td>
+<td>无特定分类的通用操作</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ARGS</td>
+<td>参数</td>
+<td>参数校验应答</td>
+</tr>
+<tr>
+<td>3</td>
+<td>INSERT</td>
+<td>添加</td>
+<td>新增数据应答</td>
+</tr>
+<tr>
+<td>4</td>
+<td>DELETE</td>
+<td>删除</td>
+<td>删除数据应答</td>
+</tr>
+<tr>
+<td>5</td>
+<td>UPDATE</td>
+<td>修改</td>
+<td>修改数据应答</td>
+</tr>
+<tr>
+<td>6</td>
+<td>SELECT</td>
+<td>查询</td>
+<td>查询数据应答</td>
+</tr>
+<tr>
+<td>7</td>
+<td>REGIST</td>
+<td>注册</td>
+<td>用户注册应答</td>
+</tr>
+<tr>
+<td>8</td>
+<td>RESET</td>
+<td>重置</td>
+<td>密码/数据重置应答</td>
+</tr>
+<tr>
+<td>9</td>
+<td>LOGIN</td>
+<td>登录</td>
+<td>登录认证应答</td>
+</tr>
+<tr>
+<td>10</td>
+<td>LOGOUT</td>
+<td>登出</td>
+<td>登出应答</td>
+</tr>
+<tr>
+<td>11</td>
+<td>PERMISSION</td>
+<td>权限</td>
+<td>权限校验应答</td>
+</tr>
+<tr>
+<td>12</td>
+<td>UPLOAD</td>
+<td>上传</td>
+<td>文件上传应答</td>
+</tr>
+<tr>
+<td>13</td>
+<td>DOWNLOAD</td>
+<td>下载</td>
+<td>文件下载应答</td>
+</tr>
+<tr>
+<td>14</td>
+<td>CHECK</td>
+<td>检测</td>
+<td>数据检测/校验应答</td>
+</tr>
+<tr>
+<td>15</td>
+<td>WARNING</td>
+<td>警告</td>
+<td>警告信息</td>
+</tr>
+<tr>
+<td>16</td>
+<td>START</td>
+<td>开始</td>
+<td>流程/任务开始</td>
+</tr>
+<tr>
+<td>17</td>
+<td>PAUSE</td>
+<td>暂停</td>
+<td>流程/任务暂停</td>
+</tr>
+<tr>
+<td>18</td>
+<td>STOP</td>
+<td>结束</td>
+<td>流程/任务结束</td>
+</tr>
+<tr>
+<td>19</td>
+<td>NONDATA</td>
+<td>暂无数据</td>
+<td>查询无结果</td>
+</tr>
+<tr>
+<td>20</td>
+<td>EXISTED</td>
+<td>数据已存在</td>
+<td>数据唯一性校验</td>
+</tr>
+<tr>
+<td>21</td>
+<td>ENABLE</td>
+<td>启用</td>
+<td>启用状态变更</td>
+</tr>
+<tr>
+<td>22</td>
+<td>DISABLE</td>
+<td>禁用</td>
+<td>禁用状态变更</td>
+</tr>
+<tr>
+<td>23</td>
+<td>LOCK</td>
+<td>锁定</td>
+<td>锁定资源</td>
+</tr>
+<tr>
+<td>24</td>
+<td>UNLOCK</td>
+<td>解锁</td>
+<td>解锁资源</td>
+</tr>
+<tr>
+<td>25</td>
+<td>SEND</td>
+<td>发送</td>
+<td>消息/邮件发送</td>
+</tr>
+<tr>
+<td>26</td>
+<td>APPROVE</td>
+<td>审批</td>
+<td>审批流程</td>
+</tr>
+<tr>
+<td>27</td>
+<td>REJECT</td>
+<td>驳回</td>
+<td>驳回流程</td>
+</tr>
+<tr>
+<td>28</td>
+<td>LOAD</td>
+<td>导入</td>
+<td>数据导入</td>
+</tr>
+<tr>
+<td>29</td>
+<td>EXPORT</td>
+<td>导出</td>
+<td>数据导出</td>
+</tr>
+<tr>
+<td>30</td>
+<td>ARCHIVE</td>
+<td>归档</td>
+<td>数据归档</td>
+</tr>
+<tr>
+<td>31</td>
+<td>CANCEL</td>
+<td>取消</td>
+<td>取消操作</td>
+</tr>
+<tr>
+<td>32</td>
+<td>OTHERS</td>
+<td>处理</td>
+<td>兜底/其他操作</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>注意: <code>PLACEHOLDER</code>（占位符/不使用）为内部测试用的枚举值，不对外暴露.</p>
+</blockquote>
+<h2 id="%E9%A1%B9%E7%9B%AE%E7%BC%96%E7%A0%81%E9%85%8D%E7%BD%AE">项目编码配置</h2>
+<p><a href="./src/main/java/io/github/fsixteen/common/structure/utils/ProjectUtils.java">ProjectUtils</a> 负责在类加载时读取 <code>project.code</code> 的值，用于填充状态码中的 <strong>Proj 字段</strong>（12 位，取值范围 0~4095）.</p>
+<h3 id="%E8%AF%BB%E5%8F%96%E4%BC%98%E5%85%88%E7%BA%A7">读取优先级</h3>
+<p>按以下顺序依次查找，找到第一个非空值即停止:</p>
+<ol>
+<li><strong>环境变量</strong> <code>__PROJECT_CODE__</code></li>
+<li><strong>系统属性</strong> <code>project.code</code>（即 <code>-Dproject.code=xxx</code>）</li>
+<li><strong>基础配置文件</strong>（按顺序）:
+<ul>
+<li><code>/application.yml</code> / <code>/application.yaml</code></li>
+<li><code>/application.properties</code></li>
+<li><code>/bootstrap.yml</code> / <code>/bootstrap.yaml</code></li>
+<li><code>/bootstrap.properties</code></li>
+</ul>
+</li>
+<li><strong>Profile 配置文件</strong>（仅当 <code>spring.profiles.active</code> 存在时）:
+<ul>
+<li><code>/application-{profile}.yml</code> / <code>/application-{profile}.yaml</code></li>
+<li><code>/application-{profile}.properties</code></li>
+<li><code>/bootstrap-{profile}.yml</code> / <code>/bootstrap-{profile}.yaml</code></li>
+<li><code>/bootstrap-{profile}.properties</code></li>
+</ul>
+</li>
+<li><code>PROJECT_CODE</code> 的值若指定, 需要保证后 10 位为 0, 或结合实际需求进行修正.</li>
+</ol>
+<p><strong>Profile 的解析优先级</strong>（同样按顺序查找）:</p>
+<ul>
+<li>环境变量 <code>__SPRING_PROFILES_ACTIVE__</code></li>
+<li>系统属性 <code>spring.profiles.active</code></li>
+<li>基础配置文件中的 <code>spring.profiles.active</code> 属性</li>
+</ul>
+<blockquote>
+<p>配置文件支持 <code>.yml</code> / <code>.yaml</code> / <code>.properties</code> 格式.YAML 文件使用 SnakeYAML 解析，支持嵌套 key（如 <code>project.code</code> 会解析为 <code>project -&gt; code</code> 的嵌套结构）.若未配置 <code>project.code</code> 或解析失败，默认值为 <code>0</code>.</p>
+</blockquote>
+<h3 id="%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B">配置示例</h3>
+<p><strong>application.yml:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-attr">project:</span>
+  <span class="hljs-attr">code:</span> <span class="hljs-number">43008</span>
+</div></code></pre>
+<p><strong>application.properties:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-meta">project.code</span>=<span class="hljs-string">43008</span>
+</div></code></pre>
+<p><strong>环境变量方式:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-comment"># 启动时设置</span>
+<span class="hljs-built_in">export</span> __PROJECT_CODE__=43008
+<span class="hljs-comment"># 或</span>
+java -Dproject.code=43008 -jar app.jar
+</div></code></pre>
+<h2 id="%E7%8A%B6%E6%80%81%E6%A0%87%E8%AF%86%E6%8E%A5%E5%8F%A3-status">状态标识接口 (Status)</h2>
+<h3 id="statusinterface">StatusInterface</h3>
+<p>详见 <a href="./src/main/java/io/github/fsixteen/common/structure/StatusInterface.java">StatusInterface.java</a>，定义了状态码实体的基本契约:</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">public</span> <span class="hljs-class"><span class="hljs-keyword">interface</span> <span class="hljs-title">StatusInterface</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">Serializable</span> </span>{
+    <span class="hljs-comment">/** 获取 64 位状态码 */</span>
+    <span class="hljs-function"><span class="hljs-keyword">long</span> <span class="hljs-title">code</span><span class="hljs-params">()</span></span>;
+    <span class="hljs-comment">/** 获取提示消息 */</span>
+    <span class="hljs-function">String <span class="hljs-title">msg</span><span class="hljs-params">()</span></span>;
+}
+</div></code></pre>
+<h3 id="%E9%A2%84%E5%AE%9A%E4%B9%89%E4%BE%9B%E5%BA%94%E5%95%86">预定义供应商</h3>
+<p><a href="./src/main/java/io/github/fsixteen/common/structure/extend/Status.java">Status.java</a> 接口通过 <code>Supplier&lt;StatusInterface&gt;</code> 提供了 <strong>28 种操作 × 2 种有效性 = 56 个</strong> 预定义常量.每个常量名由 <code>操作枚举_有效性</code> 组成:</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>成功供应商</th>
+<th>失败供应商</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GENERAL</td>
+<td><code>GENERAL_SUCCESS</code></td>
+<td><code>GENERAL_ERROR</code></td>
+</tr>
+<tr>
+<td>ARGS</td>
+<td><code>ARGS_SUCCESS</code></td>
+<td><code>ARGS_ERROR</code></td>
+</tr>
+<tr>
+<td>INSERT</td>
+<td><code>INSERT_SUCCESS</code></td>
+<td><code>INSERT_ERROR</code></td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>DELETE_SUCCESS</code></td>
+<td><code>DELETE_ERROR</code></td>
+</tr>
+<tr>
+<td>UPDATE</td>
+<td><code>UPDATE_SUCCESS</code></td>
+<td><code>UPDATE_ERROR</code></td>
+</tr>
+<tr>
+<td>SELECT</td>
+<td><code>SELECT_SUCCESS</code></td>
+<td><code>SELECT_ERROR</code></td>
+</tr>
+<tr>
+<td>REGIST</td>
+<td><code>REGIST_SUCCESS</code></td>
+<td><code>REGIST_ERROR</code></td>
+</tr>
+<tr>
+<td>RESET</td>
+<td><code>RESET_SUCCESS</code></td>
+<td><code>RESET_ERROR</code></td>
+</tr>
+<tr>
+<td>LOGIN</td>
+<td><code>LOGIN_SUCCESS</code></td>
+<td><code>LOGIN_ERROR</code></td>
+</tr>
+<tr>
+<td>LOGOUT</td>
+<td><code>LOGOUT_SUCCESS</code></td>
+<td><code>LOGOUT_ERROR</code></td>
+</tr>
+<tr>
+<td>PERMISSION</td>
+<td><code>PERMISSION_SUCCESS</code></td>
+<td><code>PERMISSION_ERROR</code></td>
+</tr>
+<tr>
+<td>UPLOAD</td>
+<td><code>UPLOAD_SUCCESS</code></td>
+<td><code>UPLOAD_ERROR</code></td>
+</tr>
+<tr>
+<td>DOWNLOAD</td>
+<td><code>DOWNLOAD_SUCCESS</code></td>
+<td><code>DOWNLOAD_ERROR</code></td>
+</tr>
+<tr>
+<td>CHECK</td>
+<td><code>CHECK_SUCCESS</code></td>
+<td><code>CHECK_ERROR</code></td>
+</tr>
+<tr>
+<td>WARNING</td>
+<td><code>WARNING_SUCCESS</code></td>
+<td><code>WARNING_ERROR</code></td>
+</tr>
+<tr>
+<td>START</td>
+<td><code>START_SUCCESS</code></td>
+<td><code>START_ERROR</code></td>
+</tr>
+<tr>
+<td>PAUSE</td>
+<td><code>PAUSE_SUCCESS</code></td>
+<td><code>PAUSE_ERROR</code></td>
+</tr>
+<tr>
+<td>STOP</td>
+<td><code>STOP_SUCCESS</code></td>
+<td><code>STOP_ERROR</code></td>
+</tr>
+<tr>
+<td>NONDATA</td>
+<td><code>NONDATA_SUCCESS</code></td>
+<td><code>NONDATA_ERROR</code></td>
+</tr>
+<tr>
+<td>EXISTED</td>
+<td><code>EXISTED_SUCCESS</code></td>
+<td><code>EXISTED_ERROR</code></td>
+</tr>
+<tr>
+<td>ENABLE</td>
+<td><code>ENABLE_SUCCESS</code></td>
+<td><code>ENABLE_ERROR</code></td>
+</tr>
+<tr>
+<td>DISABLE</td>
+<td><code>DISABLE_SUCCESS</code></td>
+<td><code>DISABLE_ERROR</code></td>
+</tr>
+<tr>
+<td>LOCK</td>
+<td><code>LOCK_SUCCESS</code></td>
+<td><code>LOCK_ERROR</code></td>
+</tr>
+<tr>
+<td>UNLOCK</td>
+<td><code>UNLOCK_SUCCESS</code></td>
+<td><code>UNLOCK_ERROR</code></td>
+</tr>
+<tr>
+<td>SEND</td>
+<td><code>SEND_SUCCESS</code></td>
+<td><code>SEND_ERROR</code></td>
+</tr>
+<tr>
+<td>APPROVE</td>
+<td><code>APPROVE_SUCCESS</code></td>
+<td><code>APPROVE_ERROR</code></td>
+</tr>
+<tr>
+<td>REJECT</td>
+<td><code>REJECT_SUCCESS</code></td>
+<td><code>REJECT_ERROR</code></td>
+</tr>
+<tr>
+<td>LOAD</td>
+<td><code>LOAD_SUCCESS</code></td>
+<td><code>LOAD_ERROR</code></td>
+</tr>
+<tr>
+<td>EXPORT</td>
+<td><code>EXPORT_SUCCESS</code></td>
+<td><code>EXPORT_ERROR</code></td>
+</tr>
+<tr>
+<td>ARCHIVE</td>
+<td><code>ARCHIVE_SUCCESS</code></td>
+<td><code>ARCHIVE_ERROR</code></td>
+</tr>
+<tr>
+<td>CANCEL</td>
+<td><code>CANCEL_SUCCESS</code></td>
+<td><code>CANCEL_ERROR</code></td>
+</tr>
+<tr>
+<td>OTHERS</td>
+<td><code>OTHERS_SUCCESS</code></td>
+<td><code>OTHERS_ERROR</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="bitor-%E6%96%B9%E6%B3%95">bitOr 方法</h3>
+<p><code>Status</code> 接口提供了 6 个 <code>bitOr</code> 静态方法重载，用于自定义组合状态码:</p>
+<table>
+<thead>
+<tr>
+<th>方法签名</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bitOr(Type type, Vali vali)</code></td>
+<td>基础组合，消息自动拼接为 <code>type.msg() + vali.msg()</code></td>
+</tr>
+<tr>
+<td><code>bitOr(Type type, Vali vali, String msg)</code></td>
+<td>组合并覆盖默认消息</td>
+</tr>
+<tr>
+<td><code>bitOr(long serviceCode, Type type, Vali vali)</code></td>
+<td>附加自定义业务编码</td>
+</tr>
+<tr>
+<td><code>bitOr(long serviceCode, Type type, Vali vali, String msg)</code></td>
+<td>附加业务编码和自定义消息</td>
+</tr>
+<tr>
+<td><code>bitOr(long serviceCode, StatusInterface status)</code></td>
+<td>基于已有状态码附加业务编码</td>
+</tr>
+<tr>
+<td><code>bitOr(long serviceCode, long code, String msg)</code></td>
+<td>基于原始码值附加业务编码</td>
+</tr>
+</tbody>
+</table>
+<p>核心公式:</p>
+<pre class="hljs"><code><div><span class="hljs-comment">// 最终状态码</span>
+code = (serviceCode &lt;&lt; <span class="hljs-number">22</span>) | PROJECT_CODE | vali.code() | type.code()
+<span class="hljs-comment">// 消息拼接逻辑</span>
+msg = (customMsg != <span class="hljs-keyword">null</span>) ? customMsg : (type.msg() + vali.msg())
+</div></code></pre>
+<h2 id="%E6%A0%B8%E5%BF%83%E6%95%B0%E6%8D%AE%E7%B1%BB">核心数据类</h2>
+<h3 id="response">Response</h3>
+<p>详见 <a href="./src/main/java/io/github/fsixteen/common/structure/Response.java">Response.java</a>，基础应答数据结构，泛型参数 <code>&lt;T, E&gt;</code>:</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>code</td>
+<td><code>long</code></td>
+<td>64 位状态码</td>
+</tr>
+<tr>
+<td>msg</td>
+<td><code>String</code></td>
+<td>提示消息</td>
+</tr>
+<tr>
+<td>meta</td>
+<td><code>Meta&lt;T, E&gt;</code></td>
+<td>元数据，包含 data、exts、page（可为 null）</td>
+</tr>
+<tr>
+<td>total</td>
+<td><code>Long</code></td>
+<td>总记录数，<code>meta.page.totalElements</code> 的快捷值（可为 null）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="simpleresponse">SimpleResponse</h3>
+<p>详见 <a href="./src/main/java/io/github/fsixteen/common/structure/Response.java">Response.java</a> 内部类 <code>SimpleResponse&lt;T&gt;</code>，固定 <code>E = Void</code> 的简化版本，等同于 <code>Response&lt;T, Void&gt;</code>.适用于无需扩展数据（exts）的场景.</p>
+<h3 id="meta">Meta</h3>
+<p>详见 <a href="./src/main/java/io/github/fsixteen/common/structure/Meta.java">Meta.java</a>，元数据容器:</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>data</td>
+<td><code>T</code></td>
+<td>数据内容（可为 null）</td>
+</tr>
+<tr>
+<td>exts</td>
+<td><code>E</code></td>
+<td>扩展内容（可为 null）</td>
+</tr>
+<tr>
+<td>page</td>
+<td><code>PageInfo</code></td>
+<td>分页信息（可为 null）</td>
+</tr>
+</tbody>
+</table>
+<p>字段均标注 <code>@JsonInclude(NON_NULL)</code>，空值时不会出现在 JSON 中.</p>
+<h3 id="pageinfo">PageInfo</h3>
+<p>详见 <a href="./src/main/java/io/github/fsixteen/common/structure/PageInfo.java">PageInfo.java</a>，分页信息:</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>first</td>
+<td><code>boolean</code></td>
+<td>是否首页</td>
+</tr>
+<tr>
+<td>last</td>
+<td><code>boolean</code></td>
+<td>是否尾页</td>
+</tr>
+<tr>
+<td>page</td>
+<td><code>long</code></td>
+<td>当前页位置（从 0 计）</td>
+</tr>
+<tr>
+<td>size</td>
+<td><code>long</code></td>
+<td>每页记录数</td>
+</tr>
+<tr>
+<td>sizeOfElements</td>
+<td><code>long</code></td>
+<td>当前页实际记录数</td>
+</tr>
+<tr>
+<td>totalElements</td>
+<td><code>long</code></td>
+<td>总记录数</td>
+</tr>
+<tr>
+<td>totalPages</td>
+<td><code>long</code></td>
+<td>总页数</td>
+</tr>
+</tbody>
+</table>
+<p>其中 <code>totalPages</code>、<code>first</code>、<code>last</code>、<code>sizeOfElements</code> 在构造函数中根据 <code>page</code>、<code>size</code>、<code>totalElements</code> 自动计算.</p>
+<h3 id="pagerequest">PageRequest</h3>
+<p>详见 <a href="./src/main/java/io/github/fsixteen/common/structure/PageRequest.java">PageRequest.java</a>，请求分页 DTO，实现 <code>Serializable</code>:</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>page</td>
+<td><code>long</code></td>
+<td>0</td>
+<td>当前页位置（从 0 计）</td>
+</tr>
+<tr>
+<td>size</td>
+<td><code>long</code></td>
+<td>10</td>
+<td>每页记录数</td>
+</tr>
+</tbody>
+</table>
+<p>可通过继承 <code>PageRequest</code> 扩展自定义查询参数，如搜索关键字、排序字段等.</p>
+<h2 id="%E5%BA%94%E7%AD%94%E5%B7%A5%E5%8E%82-ok--err">应答工厂 (Ok / Err)</h2>
+<h3 id="response-%E5%BF%AB%E6%8D%B7%E6%96%B9%E6%B3%95">Response 快捷方法</h3>
+<p><code>Response.ok()</code> 系列直接委托给 <code>Ok.general()</code>，<code>Response.err()</code> 委托给 <code>Err.general()</code>:</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>返回类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ok()</code></td>
+<td><code>SimpleResponse&lt;T&gt;</code></td>
+<td>通用成功</td>
+</tr>
+<tr>
+<td><code>ok(T data)</code></td>
+<td><code>SimpleResponse&lt;T&gt;</code></td>
+<td>通用成功 + 数据</td>
+</tr>
+<tr>
+<td><code>ok(T data, long totalElements)</code></td>
+<td><code>SimpleResponse&lt;T&gt;</code></td>
+<td>通用成功 + 数据 + 总数</td>
+</tr>
+<tr>
+<td><code>ok(T data, long page, long size, long totalElements)</code></td>
+<td><code>SimpleResponse&lt;T&gt;</code></td>
+<td>通用成功 + 分页</td>
+</tr>
+<tr>
+<td><code>ok(T data, String msg)</code></td>
+<td><code>SimpleResponse&lt;T&gt;</code></td>
+<td>通用成功 + 数据 + 自定义消息</td>
+</tr>
+<tr>
+<td><code>ok(T data, long totalElements, String msg)</code></td>
+<td><code>SimpleResponse&lt;T&gt;</code></td>
+<td>通用成功 + 数据 + 总数 + 自定义消息</td>
+</tr>
+<tr>
+<td><code>ok(T data, long page, long size, long totalElements, String msg)</code></td>
+<td><code>SimpleResponse&lt;T&gt;</code></td>
+<td>通用成功 + 分页 + 自定义消息</td>
+</tr>
+<tr>
+<td><code>okWithSerc(long serviceCode)</code></td>
+<td><code>SimpleResponse&lt;T&gt;</code></td>
+<td>成功 + 自定义业务编码</td>
+</tr>
+<tr>
+<td><code>okWithSerc(..., T data)</code></td>
+<td><code>SimpleResponse&lt;T&gt;</code></td>
+<td>成功 + 业务编码 + 数据</td>
+</tr>
+<tr>
+<td><code>okWithSerc(..., T data, long totalElements)</code></td>
+<td><code>SimpleResponse&lt;T&gt;</code></td>
+<td>成功 + 业务编码 + 数据 + 总数</td>
+</tr>
+<tr>
+<td><code>okWithSerc(..., T data, long page, long size, long totalElements)</code></td>
+<td><code>SimpleResponse&lt;T&gt;</code></td>
+<td>成功 + 业务编码 + 分页</td>
+</tr>
+<tr>
+<td><code>okWithSerc(..., T data, String msg)</code></td>
+<td><code>SimpleResponse&lt;T&gt;</code></td>
+<td>成功 + 业务编码 + 自定义消息</td>
+</tr>
+<tr>
+<td><code>okWithSerc(..., T data, long totalElements, String msg)</code></td>
+<td><code>SimpleResponse&lt;T&gt;</code></td>
+<td>成功 + 业务编码 + 总数 + 自定义消息</td>
+</tr>
+<tr>
+<td><code>okWithSerc(..., T data, long page, long size, long totalElements, String msg)</code></td>
+<td><code>SimpleResponse&lt;T&gt;</code></td>
+<td>成功 + 业务编码 + 分页 + 自定义消息</td>
+</tr>
+<tr>
+<td><code>okWithExts(T data, E exts, ...)</code></td>
+<td><code>Response&lt;T, E&gt;</code></td>
+<td>成功 + 扩展数据</td>
+</tr>
+<tr>
+<td><code>okWithSercExts(long serviceCode, T data, E exts, ...)</code></td>
+<td><code>Response&lt;T, E&gt;</code></td>
+<td>成功 + 业务编码 + 扩展数据</td>
+</tr>
+</tbody>
+</table>
+<p><code>err()</code> 系列完全相同，仅状态码从 SUCCESS 变为 ERROR.</p>
+<h3 id="ok-%E6%89%A9%E5%B1%95%E5%B7%A5%E5%8E%82">Ok 扩展工厂</h3>
+<p>详见 <a href="./src/main/java/io/github/fsixteen/common/structure/extend/Ok.java">Ok.java</a>，提供 28 种操作类型的成功应答工厂方法，各操作委托至 <code>oks/</code> 子包对应的接口:</p>
+<table>
+<thead>
+<tr>
+<th>静态方法</th>
+<th>委托目标</th>
+<th>状态码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ok.of()</code></td>
+<td><code>OkOf.of()</code></td>
+<td><code>GENERAL_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.general()</code></td>
+<td><code>OkGeneral.general()</code></td>
+<td><code>GENERAL_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.insert()</code></td>
+<td><code>OkInsert.insert()</code></td>
+<td><code>INSERT_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.delete()</code></td>
+<td><code>OkDelete.delete()</code></td>
+<td><code>DELETE_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.update()</code></td>
+<td><code>OkUpdate.update()</code></td>
+<td><code>UPDATE_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.select()</code></td>
+<td><code>OkSelect.select()</code></td>
+<td><code>SELECT_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.login()</code></td>
+<td><code>OkLogin.login()</code></td>
+<td><code>LOGIN_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.logout()</code></td>
+<td><code>OkLogout.logout()</code></td>
+<td><code>LOGOUT_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.regist()</code></td>
+<td><code>OkRegist.regist()</code></td>
+<td><code>REGIST_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.reset()</code></td>
+<td><code>OkReset.reset()</code></td>
+<td><code>RESET_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.permission()</code></td>
+<td><code>OkPermission.permission()</code></td>
+<td><code>PERMISSION_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.upload()</code></td>
+<td><code>OkUpload.upload()</code></td>
+<td><code>UPLOAD_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.download()</code></td>
+<td><code>OkDownload.download()</code></td>
+<td><code>DOWNLOAD_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.check()</code></td>
+<td><code>OkCheck.check()</code></td>
+<td><code>CHECK_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.warning()</code></td>
+<td><code>OkWarning.warning()</code></td>
+<td><code>WARNING_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.start()</code></td>
+<td><code>OkStart.start()</code></td>
+<td><code>START_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.pause()</code></td>
+<td><code>OkPause.pause()</code></td>
+<td><code>PAUSE_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.stop()</code></td>
+<td><code>OkStop.stop()</code></td>
+<td><code>STOP_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.nondata()</code></td>
+<td><code>OkNondata.nondata()</code></td>
+<td><code>NONDATA_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.existed()</code></td>
+<td><code>OkExisted.existed()</code></td>
+<td><code>EXISTED_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.enable()</code></td>
+<td><code>OkEnable.enable()</code></td>
+<td><code>ENABLE_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.disable()</code></td>
+<td><code>OkDisable.disable()</code></td>
+<td><code>DISABLE_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.lock()</code></td>
+<td><code>OkLock.lock()</code></td>
+<td><code>LOCK_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.unlock()</code></td>
+<td><code>OkUnlock.unlock()</code></td>
+<td><code>UNLOCK_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.send()</code></td>
+<td><code>OkSend.send()</code></td>
+<td><code>SEND_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.approve()</code></td>
+<td><code>OkApprove.approve()</code></td>
+<td><code>APPROVE_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.reject()</code></td>
+<td><code>OkReject.reject()</code></td>
+<td><code>REJECT_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.load()</code></td>
+<td><code>OkLoad.load()</code></td>
+<td><code>LOAD_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.export()</code></td>
+<td><code>OkExport.export()</code></td>
+<td><code>EXPORT_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.archive()</code></td>
+<td><code>OkArchive.archive()</code></td>
+<td><code>ARCHIVE_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.cancel()</code></td>
+<td><code>OkCancel.cancel()</code></td>
+<td><code>CANCEL_SUCCESS</code></td>
+</tr>
+<tr>
+<td><code>Ok.others()</code></td>
+<td><code>OkOthers.others()</code></td>
+<td><code>OTHERS_SUCCESS</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="err-%E6%89%A9%E5%B1%95%E5%B7%A5%E5%8E%82">Err 扩展工厂</h3>
+<p>详见 <a href="./src/main/java/io/github/fsixteen/common/structure/extend/Err.java">Err.java</a>，与 Ok 结构完全对称，状态码从 SUCCESS 变更为 ERROR，委托至 <code>errs/</code> 子包.</p>
+<h3 id="%E6%96%B9%E6%B3%95%E5%AE%B6%E6%97%8F%E8%AF%B4%E6%98%8E">方法家族说明</h3>
+<p>每个操作子接口（如 <code>OkGeneral</code>、<code>OkInsert</code>、<code>ErrGeneral</code>、<code>ErrInsert</code>）均提供 <strong>4 组方法家族</strong>，每组约 7 个重载:</p>
+<table>
+<thead>
+<tr>
+<th>家族</th>
+<th>方法前缀</th>
+<th>重载数</th>
+<th>返回类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Base</strong></td>
+<td><code>operation()</code></td>
+<td>7</td>
+<td><code>SimpleResponse&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td><strong>WithSerc</strong></td>
+<td><code>operationWithSerc(long serviceCode)</code></td>
+<td>7</td>
+<td><code>SimpleResponse&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td><strong>WithExts</strong></td>
+<td><code>operationWithExts(T data, E exts)</code></td>
+<td>6</td>
+<td><code>Response&lt;T, E&gt;</code></td>
+</tr>
+<tr>
+<td><strong>WithSercExts</strong></td>
+<td><code>operationWithSercExts(long serviceCode, T data, E exts)</code></td>
+<td>7</td>
+<td><code>Response&lt;T, E&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Base 家族的 7 个重载签名为:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-keyword">static</span> &lt;T&gt; <span class="hljs-function">SimpleResponse&lt;T&gt; <span class="hljs-title">operation</span><span class="hljs-params">()</span></span>;                                                   <span class="hljs-comment">// 无数据</span>
+<span class="hljs-keyword">static</span> &lt;T&gt; <span class="hljs-function">SimpleResponse&lt;T&gt; <span class="hljs-title">operation</span><span class="hljs-params">(T data)</span></span>;                                             <span class="hljs-comment">// 仅数据</span>
+<span class="hljs-keyword">static</span> &lt;T&gt; <span class="hljs-function">SimpleResponse&lt;T&gt; <span class="hljs-title">operation</span><span class="hljs-params">(T data, <span class="hljs-keyword">long</span> totalElements)</span></span>;                         <span class="hljs-comment">// 数据 + 总数</span>
+<span class="hljs-keyword">static</span> &lt;T&gt; <span class="hljs-function">SimpleResponse&lt;T&gt; <span class="hljs-title">operation</span><span class="hljs-params">(T data, <span class="hljs-keyword">long</span> page, <span class="hljs-keyword">long</span> size, <span class="hljs-keyword">long</span> totalElements)</span></span>;   <span class="hljs-comment">// 数据 + 分页</span>
+<span class="hljs-keyword">static</span> &lt;T&gt; <span class="hljs-function">SimpleResponse&lt;T&gt; <span class="hljs-title">operation</span><span class="hljs-params">(T data, String msg)</span></span>;                                 <span class="hljs-comment">// 数据 + 自定义消息</span>
+<span class="hljs-keyword">static</span> &lt;T&gt; <span class="hljs-function">SimpleResponse&lt;T&gt; <span class="hljs-title">operation</span><span class="hljs-params">(T data, <span class="hljs-keyword">long</span> totalElements, String msg)</span></span>;             <span class="hljs-comment">// 数据 + 总数 + 自定义消息</span>
+<span class="hljs-keyword">static</span> &lt;T&gt; <span class="hljs-function">SimpleResponse&lt;T&gt; <span class="hljs-title">operation</span><span class="hljs-params">(T data, <span class="hljs-keyword">long</span> page, <span class="hljs-keyword">long</span> size, <span class="hljs-keyword">long</span> totalElements, String msg)</span></span>; <span class="hljs-comment">// 数据 + 分页 + 自定义消息</span>
+</div></code></pre>
+<p><strong>WithSerc 家族</strong>在 Base 基础上增加 <code>long serviceCode</code> 首参数.
+<strong>WithExts 家族</strong>使用 <code>(T data, E exts, ...)</code> 参数，返回 <code>Response&lt;T, E&gt;</code>（无 no-arg 版本）.
+<strong>WithSercExts 家族</strong>组合业务编码和扩展数据.</p>
+<h2 id="%E5%BC%95%E5%85%A5%E6%96%B9%E5%BC%8F">引入方式</h2>
+<ul>
+<li>Maven</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>io.github.fsixteen<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>common-response-structure<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>1.1.0<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span>
+</div></code></pre>
+<ul>
+<li>Gradle</li>
+</ul>
+<pre class="hljs"><code><div>implementation <span class="hljs-string">group:</span> <span class="hljs-string">'io.github.fsixteen'</span>, <span class="hljs-string">name:</span> <span class="hljs-string">'common-response-structure'</span>, <span class="hljs-string">version:</span> <span class="hljs-string">'1.1.0'</span>
+</div></code></pre>
+<ul>
+<li>Ivy</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span> <span class="hljs-attr">org</span>=<span class="hljs-string">"io.github.fsixteen"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"common-response-structure"</span> <span class="hljs-attr">rev</span>=<span class="hljs-string">"1.1.0"</span>/&gt;</span>
+</div></code></pre>
+<h2 id="%E4%BD%BF%E7%94%A8%E7%A4%BA%E4%BE%8B">使用示例</h2>
+<h3 id="%E5%88%86%E9%A1%B5%E8%AF%B7%E6%B1%82">分页请求</h3>
+<ul>
+<li>
+<p>简单分页查询</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">import</span> java.io.Serializable;
+
+<span class="hljs-keyword">import</span> org.springdoc.api.annotations.ParameterObject;
+<span class="hljs-keyword">import</span> org.springframework.context.annotation.Lazy;
+<span class="hljs-keyword">import</span> org.springframework.web.bind.annotation.ModelAttribute;
+<span class="hljs-keyword">import</span> org.springframework.web.bind.annotation.RequestMapping;
+<span class="hljs-keyword">import</span> org.springframework.web.bind.annotation.RequestMethod;
+<span class="hljs-keyword">import</span> org.springframework.web.bind.annotation.ResponseBody;
+<span class="hljs-keyword">import</span> org.springframework.web.bind.annotation.RestController;
+
+<span class="hljs-keyword">import</span> io.github.fsixteen.common.structure.PageRequest;
+<span class="hljs-keyword">import</span> io.github.fsixteen.common.structure.Response;
+
+<span class="hljs-meta">@Lazy</span>
+<span class="hljs-meta">@RestController</span>
+<span class="hljs-keyword">public</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Test</span> </span>{
+
+    <span class="hljs-meta">@ResponseBody</span>
+    <span class="hljs-meta">@RequestMapping</span>(value = { <span class="hljs-string">"/api/test"</span> }, method = { RequestMethod.GET })
+    <span class="hljs-function"><span class="hljs-keyword">public</span> Response&lt;Serializable, Void&gt; <span class="hljs-title">test</span><span class="hljs-params">(@ParameterObject @ModelAttribute PageRequest page)</span> </span>{
+        <span class="hljs-keyword">return</span> Response.ok();
+    }
+
+}
+</div></code></pre>
+</li>
+<li>
+<p>扩展分页查询</p>
+<ul>
+<li>
+<p>Extended Class</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">import</span> io.github.fsixteen.common.structure.PageRequest;
+
+<span class="hljs-keyword">public</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">SearchPageRequest</span> <span class="hljs-keyword">extends</span> <span class="hljs-title">PageRequest</span> </span>{
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> <span class="hljs-keyword">long</span> serialVersionUID = <span class="hljs-number">1L</span>;
+    <span class="hljs-keyword">private</span> String search;
+    <span class="hljs-comment">// GET/SET ......</span>
+}
+</div></code></pre>
+</li>
+<li>
+<p>Controller</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">import</span> java.io.Serializable;
+
+<span class="hljs-keyword">import</span> org.springdoc.api.annotations.ParameterObject;
+<span class="hljs-keyword">import</span> org.springframework.context.annotation.Lazy;
+<span class="hljs-keyword">import</span> org.springframework.web.bind.annotation.ModelAttribute;
+<span class="hljs-keyword">import</span> org.springframework.web.bind.annotation.RequestMapping;
+<span class="hljs-keyword">import</span> org.springframework.web.bind.annotation.RequestMethod;
+<span class="hljs-keyword">import</span> org.springframework.web.bind.annotation.ResponseBody;
+<span class="hljs-keyword">import</span> org.springframework.web.bind.annotation.RestController;
+
+<span class="hljs-keyword">import</span> io.github.fsixteen.common.structure.Response;
+<span class="hljs-keyword">import</span> io.github.fsixteen.gitlab.code.counter.request.SearchPageRequest;
+
+<span class="hljs-meta">@Lazy</span>
+<span class="hljs-meta">@RestController</span>
+<span class="hljs-keyword">public</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">Test</span> </span>{
+
+    <span class="hljs-meta">@ResponseBody</span>
+    <span class="hljs-meta">@RequestMapping</span>(value = { <span class="hljs-string">"/api/test"</span> }, method = { RequestMethod.GET })
+    <span class="hljs-function"><span class="hljs-keyword">public</span> Response&lt;Serializable, Void&gt; <span class="hljs-title">test</span><span class="hljs-params">(@ParameterObject @ModelAttribute SearchPageRequest page)</span> </span>{
+        <span class="hljs-keyword">return</span> Response.ok();
+    }
+
+}
+</div></code></pre>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="%E5%BF%AB%E9%80%9F%E5%BA%94%E7%AD%94">快速应答</h3>
+<ul>
+<li>
+<p><code>Response.ok()</code> / <code>Response.err()</code> 用于快速构建“通用成功 / 通用失败”应答。</p>
+</li>
+<li>
+<p>这一组方法不强调具体业务动作，只强调返回结构统一。</p>
+</li>
+<li>
+<p>适用场景:</p>
+<ul>
+<li>你只想统一接口格式</li>
+<li>你暂时不需要区分“查询成功 / 新增失败 / 登录成功”等动作语义</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-keyword">import</span> io.github.fsixteen.common.structure.Response;
+<span class="hljs-keyword">import</span> io.github.fsixteen.common.structure.Response.SimpleResponse;
+
+<span class="hljs-comment">// 1. 仅返回状态</span>
+SimpleResponse&lt;Void&gt; ok1 = Response.ok();              <span class="hljs-comment">// code=GENERAL_SUCCESS, msg="操作成功"</span>
+SimpleResponse&lt;Void&gt; err1 = Response.err();            <span class="hljs-comment">// code=GENERAL_ERROR, msg="操作错误"</span>
+
+<span class="hljs-comment">// 2. 返回数据</span>
+SimpleResponse&lt;Object&gt; ok2 = Response.ok(data);
+SimpleResponse&lt;Object&gt; err2 = Response.err(data);
+
+<span class="hljs-comment">// 3. 返回数据 + 总数</span>
+SimpleResponse&lt;Object&gt; ok3 = Response.ok(data, <span class="hljs-number">100L</span>);
+SimpleResponse&lt;Object&gt; err3 = Response.err(data, <span class="hljs-number">100L</span>);
+
+<span class="hljs-comment">// 4. 返回数据 + 分页</span>
+SimpleResponse&lt;Object&gt; ok4 = Response.ok(data, <span class="hljs-number">0L</span>, <span class="hljs-number">10L</span>, <span class="hljs-number">100L</span>);
+SimpleResponse&lt;Object&gt; err4 = Response.err(data, <span class="hljs-number">0L</span>, <span class="hljs-number">10L</span>, <span class="hljs-number">100L</span>);
+
+<span class="hljs-comment">// 5. 返回数据 + 自定义消息</span>
+SimpleResponse&lt;Object&gt; ok5 = Response.ok(data, <span class="hljs-string">"处理完成"</span>);
+SimpleResponse&lt;Object&gt; err5 = Response.err(data, <span class="hljs-string">"处理失败"</span>);
+
+<span class="hljs-comment">// 6. 带业务编码(serviceCode)</span>
+SimpleResponse&lt;Object&gt; ok6 = Response.okWithSerc(<span class="hljs-number">1001L</span>, data, <span class="hljs-string">"处理完成"</span>);
+SimpleResponse&lt;Object&gt; err6 = Response.errWithSerc(<span class="hljs-number">2001L</span>, data, <span class="hljs-string">"处理失败"</span>);
+
+<span class="hljs-comment">// 7. 带扩展内容(exts)</span>
+Response&lt;Object, Object&gt; ok7 = Response.okWithExts(data, exts);
+Response&lt;Object, Object&gt; err7 = Response.errWithExts(data, exts, <span class="hljs-string">"处理失败"</span>);
+</div></code></pre>
+</li>
+<li>
+<p>从入口上看，快速应答可以分为 4 类:</p>
+<ul>
+<li>基础应答: <code>ok(...)</code> / <code>err(...)</code></li>
+<li>业务编码应答: <code>okWithSerc(...)</code> / <code>errWithSerc(...)</code></li>
+<li>扩展内容应答: <code>okWithExts(...)</code> / <code>errWithExts(...)</code></li>
+<li>业务编码 + 扩展内容: <code>okWithSercExts(...)</code> / <code>errWithSercExts(...)</code></li>
+</ul>
+</li>
+<li>
+<p>如果你希望返回结果能直接表达“这是查询结果”“这是登录结果”“这是上传结果”，应使用下面的“扩展应答”。</p>
+</li>
+</ul>
+<h3 id="%E6%89%A9%E5%B1%95%E5%BA%94%E7%AD%94">扩展应答</h3>
+<ul>
+<li>
+<p><code>Ok</code> / <code>Err</code> 是按“操作分类”组织的应答工厂。</p>
+</li>
+<li>
+<p>它们和 <code>Response.ok/err</code> 的区别是: 除了成功和失败，还会把“动作语义”编码进状态码和默认消息中。</p>
+</li>
+<li>
+<p>例如:</p>
+<ul>
+<li><code>Ok.insert()</code> 表达“添加成功”</li>
+<li><code>Err.login()</code> 表达“登录失败”</li>
+<li><code>Ok.select()</code> 表达“查询成功”</li>
+</ul>
+</li>
+<li>
+<p>当前组件可直接使用的分类如下，<code>Ok</code> 和 <code>Err</code> 都有对应同名方法:</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>分类</th>
+<th>成功入口</th>
+<th>失败入口</th>
+<th>典型场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通用</td>
+<td><code>Ok.of()</code> / <code>Ok.general()</code></td>
+<td><code>Err.of()</code> / <code>Err.general()</code></td>
+<td>无明确动作</td>
+</tr>
+<tr>
+<td>参数</td>
+<td><code>Ok.args()</code></td>
+<td><code>Err.args()</code></td>
+<td>参数校验</td>
+</tr>
+<tr>
+<td>添加</td>
+<td><code>Ok.insert()</code></td>
+<td><code>Err.insert()</code></td>
+<td>新增数据</td>
+</tr>
+<tr>
+<td>删除</td>
+<td><code>Ok.delete()</code></td>
+<td><code>Err.delete()</code></td>
+<td>删除数据</td>
+</tr>
+<tr>
+<td>修改</td>
+<td><code>Ok.update()</code></td>
+<td><code>Err.update()</code></td>
+<td>修改数据</td>
+</tr>
+<tr>
+<td>查询</td>
+<td><code>Ok.select()</code></td>
+<td><code>Err.select()</code></td>
+<td>查询数据</td>
+</tr>
+<tr>
+<td>注册</td>
+<td><code>Ok.regist()</code></td>
+<td><code>Err.regist()</code></td>
+<td>用户注册</td>
+</tr>
+<tr>
+<td>重置</td>
+<td><code>Ok.reset()</code></td>
+<td><code>Err.reset()</code></td>
+<td>密码/数据重置</td>
+</tr>
+<tr>
+<td>登录</td>
+<td><code>Ok.login()</code></td>
+<td><code>Err.login()</code></td>
+<td>登录认证</td>
+</tr>
+<tr>
+<td>登出</td>
+<td><code>Ok.logout()</code></td>
+<td><code>Err.logout()</code></td>
+<td>登出</td>
+</tr>
+<tr>
+<td>权限</td>
+<td><code>Ok.permission()</code></td>
+<td><code>Err.permission()</code></td>
+<td>权限校验</td>
+</tr>
+<tr>
+<td>上传</td>
+<td><code>Ok.upload()</code></td>
+<td><code>Err.upload()</code></td>
+<td>文件上传</td>
+</tr>
+<tr>
+<td>下载</td>
+<td><code>Ok.download()</code></td>
+<td><code>Err.download()</code></td>
+<td>文件下载</td>
+</tr>
+<tr>
+<td>检测</td>
+<td><code>Ok.check()</code></td>
+<td><code>Err.check()</code></td>
+<td>检查/校验</td>
+</tr>
+<tr>
+<td>警告</td>
+<td><code>Ok.warning()</code></td>
+<td><code>Err.warning()</code></td>
+<td>警告提示</td>
+</tr>
+<tr>
+<td>开始</td>
+<td><code>Ok.start()</code></td>
+<td><code>Err.start()</code></td>
+<td>流程开始</td>
+</tr>
+<tr>
+<td>暂停</td>
+<td><code>Ok.pause()</code></td>
+<td><code>Err.pause()</code></td>
+<td>流程暂停</td>
+</tr>
+<tr>
+<td>结束</td>
+<td><code>Ok.stop()</code></td>
+<td><code>Err.stop()</code></td>
+<td>流程结束</td>
+</tr>
+<tr>
+<td>暂无数据</td>
+<td><code>Ok.nondata()</code></td>
+<td><code>Err.nondata()</code></td>
+<td>空结果</td>
+</tr>
+<tr>
+<td>数据已存在</td>
+<td><code>Ok.existed()</code></td>
+<td><code>Err.existed()</code></td>
+<td>唯一性冲突</td>
+</tr>
+<tr>
+<td>启用</td>
+<td><code>Ok.enable()</code></td>
+<td><code>Err.enable()</code></td>
+<td>启用状态</td>
+</tr>
+<tr>
+<td>禁用</td>
+<td><code>Ok.disable()</code></td>
+<td><code>Err.disable()</code></td>
+<td>禁用状态</td>
+</tr>
+<tr>
+<td>锁定</td>
+<td><code>Ok.lock()</code></td>
+<td><code>Err.lock()</code></td>
+<td>锁定资源</td>
+</tr>
+<tr>
+<td>解锁</td>
+<td><code>Ok.unlock()</code></td>
+<td><code>Err.unlock()</code></td>
+<td>解锁资源</td>
+</tr>
+<tr>
+<td>发送</td>
+<td><code>Ok.send()</code></td>
+<td><code>Err.send()</code></td>
+<td>消息发送</td>
+</tr>
+<tr>
+<td>审批</td>
+<td><code>Ok.approve()</code></td>
+<td><code>Err.approve()</code></td>
+<td>审批流转</td>
+</tr>
+<tr>
+<td>驳回</td>
+<td><code>Ok.reject()</code></td>
+<td><code>Err.reject()</code></td>
+<td>驳回流转</td>
+</tr>
+<tr>
+<td>导入</td>
+<td><code>Ok.load()</code></td>
+<td><code>Err.load()</code></td>
+<td>数据导入</td>
+</tr>
+<tr>
+<td>导出</td>
+<td><code>Ok.export()</code></td>
+<td><code>Err.export()</code></td>
+<td>数据导出</td>
+</tr>
+<tr>
+<td>归档</td>
+<td><code>Ok.archive()</code></td>
+<td><code>Err.archive()</code></td>
+<td>数据归档</td>
+</tr>
+<tr>
+<td>取消</td>
+<td><code>Ok.cancel()</code></td>
+<td><code>Err.cancel()</code></td>
+<td>取消操作</td>
+</tr>
+<tr>
+<td>其他</td>
+<td><code>Ok.others()</code></td>
+<td><code>Err.others()</code></td>
+<td>兜底动作</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p>每个分类都可以继续分为 4 个方法家族:</p>
+<ul>
+<li>基础版: 例如 <code>select(...)</code></li>
+<li>带业务编码: 例如 <code>selectWithSerc(...)</code></li>
+<li>带扩展内容: 例如 <code>selectWithExts(...)</code></li>
+<li>带业务编码 + 扩展内容: 例如 <code>selectWithSercExts(...)</code></li>
+</ul>
+</li>
+<li>
+<p>下面以“查询分类”为例，给出一套完整用法。掌握这一组后，其他分类如 <code>insert / update / login / upload</code> 的用法完全类推。</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">import</span> java.util.List;
+<span class="hljs-keyword">import</span> java.util.Map;
+
+<span class="hljs-keyword">import</span> io.github.fsixteen.common.structure.Response;
+<span class="hljs-keyword">import</span> io.github.fsixteen.common.structure.Response.SimpleResponse;
+<span class="hljs-keyword">import</span> io.github.fsixteen.common.structure.extend.Ok;
+<span class="hljs-keyword">import</span> io.github.fsixteen.common.structure.extend.Err;
+
+<span class="hljs-keyword">public</span> <span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">UserQueryDemo</span> </span>{
+
+    <span class="hljs-keyword">public</span> SimpleResponse&lt;List&lt;String&gt;&gt; listUsers() {
+        List&lt;String&gt; users = List.of(<span class="hljs-string">"alice"</span>, <span class="hljs-string">"bob"</span>);
+
+        <span class="hljs-comment">// 查询成功: 主数据 + 分页信息</span>
+        <span class="hljs-keyword">return</span> Ok.select(users, <span class="hljs-number">0L</span>, <span class="hljs-number">10L</span>, <span class="hljs-number">2L</span>);
+    }
+
+    <span class="hljs-keyword">public</span> SimpleResponse&lt;List&lt;String&gt;&gt; listUsersWithServiceCode() {
+        List&lt;String&gt; users = List.of(<span class="hljs-string">"alice"</span>, <span class="hljs-string">"bob"</span>);
+
+        <span class="hljs-comment">// 查询成功: 附加自定义业务编码</span>
+        <span class="hljs-keyword">return</span> Ok.selectWithSerc(<span class="hljs-number">10001L</span>, users, <span class="hljs-number">0L</span>, <span class="hljs-number">10L</span>, <span class="hljs-number">2L</span>, <span class="hljs-string">"用户列表查询成功"</span>);
+    }
+
+    <span class="hljs-keyword">public</span> Response&lt;List&lt;String&gt;, Map&lt;String, Object&gt;&gt; listUsersWithExts() {
+        List&lt;String&gt; users = List.of(<span class="hljs-string">"alice"</span>, <span class="hljs-string">"bob"</span>);
+        Map&lt;String, Object&gt; exts = Map.of(
+            <span class="hljs-string">"keyword"</span>, <span class="hljs-string">"ali"</span>,
+            <span class="hljs-string">"orderBy"</span>, <span class="hljs-string">"createTime desc"</span>
+        );
+
+        <span class="hljs-comment">// 查询成功: 主数据 + 扩展数据 + 分页信息</span>
+        <span class="hljs-keyword">return</span> Ok.selectWithExts(users, exts, <span class="hljs-number">0L</span>, <span class="hljs-number">10L</span>, <span class="hljs-number">2L</span>);
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> SimpleResponse&lt;Void&gt; <span class="hljs-title">listUsersFailed</span><span class="hljs-params">()</span> </span>{
+        <span class="hljs-comment">// 查询失败: 自定义提示信息</span>
+        <span class="hljs-keyword">return</span> Err.select(<span class="hljs-keyword">null</span>, <span class="hljs-string">"查询失败: 数据源不可用"</span>);
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">public</span> SimpleResponse&lt;Void&gt; <span class="hljs-title">listUsersEmpty</span><span class="hljs-params">()</span> </span>{
+        <span class="hljs-comment">// 查询无结果: 适合显式表达“成功执行但没有数据”</span>
+        <span class="hljs-keyword">return</span> Ok.nondata(<span class="hljs-keyword">null</span>, <span class="hljs-string">"暂无匹配用户"</span>);
+    }
+}
+</div></code></pre>
+</li>
+<li>
+<p>实际选择时可以按下面理解:</p>
+<ul>
+<li>想要最简单的统一返回: 用 <code>Response.ok/err</code></li>
+<li>想让返回值自带业务动作语义: 用 <code>Ok/Err</code></li>
+<li>想返回额外字段: 用 <code>WithExts</code></li>
+<li>想把细粒度业务编号编码进 <code>code</code>: 用 <code>WithSerc</code></li>
+</ul>
+</li>
+</ul>
+
+</body>
+</html>

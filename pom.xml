@@ -65,6 +65,7 @@
       <groupId>org.yaml</groupId>
       <artifactId>snakeyaml</artifactId>
       <version>${snakeyaml.version}</version>
+      <optional>true</optional>
     </dependency>
     <!-- 测试类 -->
     <dependency>

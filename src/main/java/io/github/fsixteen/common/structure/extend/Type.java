@@ -54,9 +54,31 @@ public enum Type implements StatusInterface {
     NONDATA(STOP.code() + TYPE_STEP, "暂无数据"),
     /** 数据已存在. */
     EXISTED(NONDATA.code() + TYPE_STEP, "数据已存在"),
+    /** 启用. */
+    ENABLE(EXISTED.code() + TYPE_STEP, "启用"),
+    /** 禁用. */
+    DISABLE(ENABLE.code() + TYPE_STEP, "禁用"),
+    /** 锁定. */
+    LOCK(DISABLE.code() + TYPE_STEP, "锁定"),
+    /** 解锁. */
+    UNLOCK(LOCK.code() + TYPE_STEP, "解锁"),
+    /** 发送. */
+    SEND(UNLOCK.code() + TYPE_STEP, "发送"),
+    /** 审批. */
+    APPROVE(SEND.code() + TYPE_STEP, "审批"),
+    /** 驳回. */
+    REJECT(APPROVE.code() + TYPE_STEP, "驳回"),
+    /** 导入. */
+    LOAD(REJECT.code() + TYPE_STEP, "导入"),
+    /** 导出. */
+    EXPORT(LOAD.code() + TYPE_STEP, "导出"),
+    /** 归档. */
+    ARCHIVE(EXPORT.code() + TYPE_STEP, "归档"),
+    /** 取消. */
+    CANCEL(ARCHIVE.code() + TYPE_STEP, "取消"),
     // 其他扩展内容
     /** 测试用, 不提供对外使用. */
-    PLACEHOLDER(STOP.code() + TYPE_STEP, "占位符/不使用"),
+    PLACEHOLDER(CANCEL.code() + TYPE_STEP, "占位符/不使用"),
     /** 其他, 提示语为 '处理'. */
     OTHERS(TYPE_END, "处理");
 

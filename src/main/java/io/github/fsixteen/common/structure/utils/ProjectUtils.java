@@ -21,13 +21,17 @@ import io.github.fsixteen.common.structure.extend.Status;
  */
 public class ProjectUtils {
 
+    /** Active 环境变量. */
     private static final String SPRING_PROFILES_ACTIVE = "spring.profiles.active";
+
+    /** Active 环境变量. */
+    private static final String ENV_SPRING_PROFILES_ACTIVE = "__SPRING_PROFILES_ACTIVE__";
 
     /** 项目编码环境变量. */
     public static final String PROJECT_KEY = "project.code";
 
     /** 项目编码环境变量. */
-    public static final String ENV_PROJECT_KEY = "__" + PROJECT_KEY.toUpperCase() + "__";
+    public static final String ENV_PROJECT_KEY = "__PROJECT_CODE__";
 
     private ProjectUtils() {
     }
@@ -72,7 +76,7 @@ public class ProjectUtils {
      * @return String
      */
     private static final String readByFile(String fileName, String key) {
-        if (fileName.endsWith("yml") || fileName.endsWith("yaml")) {
+        if (fileName.endsWith(".yml") || fileName.endsWith(".yaml")) {
             try (InputStream is = ProjectUtils.class.getResourceAsStream(fileName)) {
                 if (null != is) {
                     try (InputStreamReader isr = new InputStreamReader(is)) {
@@ -92,7 +96,7 @@ public class ProjectUtils {
                 throw new ReadPropertiesException(e);
             }
         }
-        if (fileName.endsWith("properties")) {
+        if (fileName.endsWith(".properties")) {
             Properties props = new Properties();
             try (InputStream is = ProjectUtils.class.getResourceAsStream(fileName)) {
                 if (null != is) {
@@ -115,39 +119,54 @@ public class ProjectUtils {
         String[] files = new String[] { "/application.yml", "/application.yaml", "/application.properties", "/bootstrap.yml", "/bootstrap.yaml",
             "/bootstrap.properties" };
         // 尝试读取 ${SPRING_PROFILES_ACTIVE}
-        String active = null;
-        for (String file : files) {
-            String code = readByFile(file, SPRING_PROFILES_ACTIVE);
-            if (null != code && !code.isEmpty()) {
-                active = code;
+        String active = System.getenv(ENV_SPRING_PROFILES_ACTIVE);
+        if (null == active || active.isEmpty()) {
+            active = System.getProperty(SPRING_PROFILES_ACTIVE);
+        }
+        if (null == active || active.isEmpty()) {
+            for (String file : files) {
+                String code = readByFile(file, SPRING_PROFILES_ACTIVE);
+                if (null != code && !code.isEmpty()) {
+                    active = code;
+                    break;
+                }
             }
         }
         // 若存在 ${SPRING_PROFILES_ACTIVE}, 组装可用文件列表名称
-        String[] activeFiles = null != active
+        String[] activeFiles = null != active && !active.isEmpty()
             ? new String[] { "/application-" + active + ".yml", "/application-" + active + ".yaml", "/application-" + active + ".properties",
                 "/bootstrap-" + active + ".yml", "/bootstrap-" + active + ".yaml", "/bootstrap-" + active + ".properties" }
             : new String[] {};
 
-        String projectCode = Long.toString(Status.DEFAULT_PROJECT_CODE);
-        for (String file : files) {
-            String code = readByFile(file, PROJECT_KEY);
-            if (null != code && !code.isEmpty()) {
-                projectCode = code;
-            }
+        String projectCode = System.getenv(ENV_PROJECT_KEY);
+        if (null == projectCode || projectCode.isEmpty()) {
+            projectCode = System.getProperty(PROJECT_KEY);
         }
-        for (String file : activeFiles) {
-            String code = readByFile(file, PROJECT_KEY);
-            if (null != code && !code.isEmpty()) {
-                projectCode = code;
+        if (null == projectCode || projectCode.isEmpty()) {
+            for (String file : files) {
+                String code = readByFile(file, PROJECT_KEY);
+                if (null != code && !code.isEmpty()) {
+                    projectCode = code;
+                    break;
+                }
             }
         }
         if (null == projectCode || projectCode.isEmpty()) {
-            projectCode = System.getProperty(ENV_PROJECT_KEY);
+            for (String file : activeFiles) {
+                String code = readByFile(file, PROJECT_KEY);
+                if (null != code && !code.isEmpty()) {
+                    projectCode = code;
+                    break;
+                }
+            }
         }
-        if (null == projectCode || projectCode.isEmpty()) {
-            projectCode = System.getenv(ENV_PROJECT_KEY);
-        }
-        return Optional.ofNullable(projectCode).map(Long::parseLong).orElseGet(() -> Status.DEFAULT_PROJECT_CODE);
+        return Optional.ofNullable(projectCode).map(it -> {
+            try {
+                return Long.parseLong(it);
+            } catch (Exception e) {
+                return Status.DEFAULT_PROJECT_CODE;
+            }
+        }).orElseGet(() -> Status.DEFAULT_PROJECT_CODE);
     }
 
 }
