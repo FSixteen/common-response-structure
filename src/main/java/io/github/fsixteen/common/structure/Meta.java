@@ -5,9 +5,6 @@ import java.io.Serializable;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 
-import io.github.fsixteen.common.structure.with.serializable.Void;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.media.Schema.AccessMode;
 import io.swagger.v3.oas.annotations.media.Schema.RequiredMode;
@@ -21,7 +18,6 @@ import io.swagger.v3.oas.annotations.media.Schema.RequiredMode;
  * @param <E> 扩展内容类型
  */
 @Schema(title = "元数据信息")
-@ApiModel(value = "元数据信息")
 public final class Meta<T, E> implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -33,7 +29,6 @@ public final class Meta<T, E> implements Serializable {
      */
     @JsonInclude(value = Include.NON_NULL)
     @Schema(description = "数据内容", requiredMode = RequiredMode.NOT_REQUIRED, accessMode = AccessMode.READ_ONLY)
-    @ApiModelProperty(value = "数据内容", required = false, accessMode = io.swagger.annotations.ApiModelProperty.AccessMode.READ_ONLY)
     private T data;
 
     /**
@@ -41,7 +36,6 @@ public final class Meta<T, E> implements Serializable {
      */
     @JsonInclude(value = Include.NON_NULL)
     @Schema(description = "扩展内容", requiredMode = RequiredMode.NOT_REQUIRED, accessMode = AccessMode.READ_ONLY)
-    @ApiModelProperty(value = "扩展内容", required = false, accessMode = io.swagger.annotations.ApiModelProperty.AccessMode.READ_ONLY)
     private E exts;
 
     /**
@@ -49,7 +43,6 @@ public final class Meta<T, E> implements Serializable {
      */
     @JsonInclude(value = Include.NON_NULL)
     @Schema(description = "分页信息", requiredMode = RequiredMode.NOT_REQUIRED, accessMode = AccessMode.READ_ONLY)
-    @ApiModelProperty(value = "分页信息", required = false, accessMode = io.swagger.annotations.ApiModelProperty.AccessMode.READ_ONLY)
     private PageInfo page;
 
     /**

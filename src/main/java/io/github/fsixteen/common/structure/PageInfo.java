@@ -2,8 +2,6 @@ package io.github.fsixteen.common.structure;
 
 import java.io.Serializable;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.media.Schema.AccessMode;
 import io.swagger.v3.oas.annotations.media.Schema.RequiredMode;
@@ -15,7 +13,6 @@ import io.swagger.v3.oas.annotations.media.Schema.RequiredMode;
  * @since V1.0.0
  */
 @Schema(title = "分页信息")
-@ApiModel(value = "分页信息")
 public final class PageInfo implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -26,49 +23,42 @@ public final class PageInfo implements Serializable {
      * 是否是尾页.
      */
     @Schema(description = "是否是尾页", requiredMode = RequiredMode.REQUIRED, accessMode = AccessMode.READ_ONLY)
-    @ApiModelProperty(value = "是否是尾页", required = true, accessMode = io.swagger.annotations.ApiModelProperty.AccessMode.READ_ONLY)
     private boolean last = false;
 
     /**
      * 是否是首页.
      */
     @Schema(description = "是否是首页", requiredMode = RequiredMode.REQUIRED, accessMode = AccessMode.READ_ONLY)
-    @ApiModelProperty(value = "是否是首页", required = true, accessMode = io.swagger.annotations.ApiModelProperty.AccessMode.READ_ONLY)
     private boolean first = false;
 
     /**
      * 总内容(记录)数.
      */
     @Schema(description = "总内容(记录)数", requiredMode = RequiredMode.REQUIRED, accessMode = AccessMode.READ_ONLY)
-    @ApiModelProperty(value = "总内容(记录)数", required = true, accessMode = io.swagger.annotations.ApiModelProperty.AccessMode.READ_ONLY)
     private long totalElements = 0;
 
     /**
      * 总页数.
      */
     @Schema(description = "总页数", requiredMode = RequiredMode.REQUIRED, accessMode = AccessMode.READ_ONLY)
-    @ApiModelProperty(value = "总页数", required = true, accessMode = io.swagger.annotations.ApiModelProperty.AccessMode.READ_ONLY)
     private long totalPages = 0;
 
     /**
      * 当前页位置(从0计).
      */
     @Schema(description = "当前页位置(从0计)", requiredMode = RequiredMode.REQUIRED, accessMode = AccessMode.READ_ONLY)
-    @ApiModelProperty(value = "当前页位置(从0计)", required = true, accessMode = io.swagger.annotations.ApiModelProperty.AccessMode.READ_ONLY)
     private long page = 0;
 
     /**
      * 当前页内容(记录)数.
      */
     @Schema(description = "当前页内容(记录)数", requiredMode = RequiredMode.REQUIRED, accessMode = AccessMode.READ_ONLY)
-    @ApiModelProperty(value = "当前页内容(记录)数", required = true, accessMode = io.swagger.annotations.ApiModelProperty.AccessMode.READ_ONLY)
     private long size = 0;
 
     /**
      * 当前页实际内容(记录)数.
      */
     @Schema(description = "当前页实际内容(记录)数", requiredMode = RequiredMode.REQUIRED, accessMode = AccessMode.READ_ONLY)
-    @ApiModelProperty(value = "当前页实际内容(记录)数", required = true, accessMode = io.swagger.annotations.ApiModelProperty.AccessMode.READ_ONLY)
     private long sizeOfElements = 0;
 
     /**
@@ -122,6 +112,15 @@ public final class PageInfo implements Serializable {
      * @param totalElements 总内容(记录)数
      */
     private PageInfo(long page, long size, long totalElements) {
+        if (0 > page) {
+            throw new IllegalArgumentException("page must be greater than or equal to 0.");
+        }
+        if (0 >= size) {
+            if (0 != totalElements) {
+                throw new IllegalArgumentException("size must be greater than 0.");
+            }
+            size = 1;
+        }
         this.page = page;
         this.size = size;
         this.totalElements = totalElements;

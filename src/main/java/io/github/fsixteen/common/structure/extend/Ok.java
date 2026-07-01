@@ -24,7 +24,6 @@ import io.github.fsixteen.common.structure.extend.oks.OkStop;
 import io.github.fsixteen.common.structure.extend.oks.OkUpdate;
 import io.github.fsixteen.common.structure.extend.oks.OkUpload;
 import io.github.fsixteen.common.structure.extend.oks.OkWarning;
-import io.swagger.annotations.ApiModel;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
@@ -34,7 +33,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
  * @since V1.0.0
  */
 @Schema(title = "成功类扩展应答数据结构")
-@ApiModel(value = "成功类扩展应答数据结构")
 public class Ok {
 
     private Ok() {

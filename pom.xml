@@ -4,7 +4,7 @@
 
   <groupId>io.github.fsixteen</groupId>
   <artifactId>common-response-structure</artifactId>
-  <version>1.0.6</version>
+  <version>1.1.0</version>
   <packaging>jar</packaging>
 
   <name>common-response-structure</name>
@@ -26,8 +26,8 @@
 
   <scm>
     <url>https://github.com/FSixteen/common-response-structure</url>
-    <connection>scm:svn:https://github.com/FSixteen/common-response-structure.git</connection>
-    <developerConnection>scm:svn:https://github.com/FSixteen/common-response-structure.git</developerConnection>
+    <connection>scm:git:https://github.com/FSixteen/common-response-structure.git</connection>
+    <developerConnection>scm:git:https://github.com/FSixteen/common-response-structure.git</developerConnection>
     <tag>common-response-structure</tag>
   </scm>
 
@@ -44,19 +44,13 @@
     <maven.compiler.encoding>${encoding}</maven.compiler.encoding>
     <argLine>-Dfile.encoding=${encoding}</argLine>
 
-    <swagger.version>1.6.15</swagger.version>
-    <swagger.v3.version>2.2.30</swagger.v3.version>
+    <swagger.v3.version>2.2.49</swagger.v3.version>
     <jackson.version>2.15.4</jackson.version>
-    <snakeyaml.version>2.4</snakeyaml.version>
-    <junit.jupiter.version>5.12.2</junit.jupiter.version>
+    <snakeyaml.version>2.6</snakeyaml.version>
+    <junit.jupiter.version>5.13.4</junit.jupiter.version>
   </properties>
 
   <dependencies>
-    <dependency>
-      <groupId>io.swagger</groupId>
-      <artifactId>swagger-annotations</artifactId>
-      <version>${swagger.version}</version>
-    </dependency>
     <dependency>
       <groupId>io.swagger.core.v3</groupId>
       <artifactId>swagger-annotations</artifactId>
@@ -96,8 +90,6 @@
               <goal>compile</goal>
             </goals>
             <configuration>
-              <source>${java.version}</source>
-              <target>1.8</target>
               <release>8</release>
               <excludes>
                 <exclude>**/module-info.java</exclude>
@@ -259,11 +251,11 @@
       <plugin>
         <groupId>org.sonatype.central</groupId>
         <artifactId>central-publishing-maven-plugin</artifactId>
-        <version>0.7.0</version>
+        <version>0.11.0</version>
         <extensions>true</extensions>
         <configuration>
           <publishingServerId>ossrh</publishingServerId>
-          <skipPublishing>false</skipPublishing>
+          <skipPublishing>true</skipPublishing>
           <autoPublish>false</autoPublish>
           <waitUntil>published</waitUntil>
         </configuration>

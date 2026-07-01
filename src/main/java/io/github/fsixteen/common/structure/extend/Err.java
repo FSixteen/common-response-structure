@@ -24,7 +24,6 @@ import io.github.fsixteen.common.structure.extend.errs.ErrStop;
 import io.github.fsixteen.common.structure.extend.errs.ErrUpdate;
 import io.github.fsixteen.common.structure.extend.errs.ErrUpload;
 import io.github.fsixteen.common.structure.extend.errs.ErrWarning;
-import io.swagger.annotations.ApiModel;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 /**
@@ -34,7 +33,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
  * @since V1.0.0
  */
 @Schema(title = "异常类扩展应答数据结构")
-@ApiModel(value = "异常类扩展应答数据结构")
 public class Err {
 
     private Err() {
