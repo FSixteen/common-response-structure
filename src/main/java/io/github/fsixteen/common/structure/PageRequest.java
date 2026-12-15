@@ -20,13 +20,13 @@ public class PageRequest implements Serializable {
     /**
      * 当前页位置(从0计).
      */
-    @Schema(description = "当前页位置(从0计)", requiredMode = RequiredMode.NOT_REQUIRED, accessMode = AccessMode.READ_ONLY, defaultValue = "0")
+    @Schema(description = "当前页位置(从0计)", requiredMode = RequiredMode.NOT_REQUIRED, accessMode = AccessMode.READ_WRITE, defaultValue = "0")
     private long page = 0L;
 
     /**
      * 当前页内容(记录)数.
      */
-    @Schema(description = "当前页内容(记录)数", requiredMode = RequiredMode.NOT_REQUIRED, accessMode = AccessMode.READ_ONLY, defaultValue = "10")
+    @Schema(description = "当前页内容(记录)数", requiredMode = RequiredMode.NOT_REQUIRED, accessMode = AccessMode.READ_WRITE, defaultValue = "10")
     private long size = 10L;
 
     /**
@@ -42,8 +42,12 @@ public class PageRequest implements Serializable {
      * 重置当前页位置(从0计).
      * 
      * @param page 当前页位置(从0计)
+     * @throws IllegalArgumentException 当前页位置小于 0 时抛出
      */
     public void setPage(long page) {
+        if (0 > page) {
+            throw new IllegalArgumentException("page must be greater than or equal to 0.");
+        }
         this.page = page;
     }
 
@@ -60,8 +64,12 @@ public class PageRequest implements Serializable {
      * 重置当前页内容(记录)数.
      * 
      * @param size 当前页内容(记录)数.
+     * @throws IllegalArgumentException 当前页内容数小于等于 0 时抛出
      */
     public void setSize(long size) {
+        if (0 >= size) {
+            throw new IllegalArgumentException("size must be greater than 0.");
+        }
         this.size = size;
     }
 

@@ -17,8 +17,6 @@ public final class PageInfo implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    private static final PageInfo VOID_INSTANCE = new PageInfo();
-
     /**
      * 是否是尾页.
      */
@@ -63,39 +61,33 @@ public final class PageInfo implements Serializable {
 
     /**
      * 空分页.
-     * 
+     *
      * @return PageInfo 分页信息
      */
     public static PageInfo of() {
-
-        return VOID_INSTANCE;
-
+        return new PageInfo(0);
     }
 
     /**
      * 创建分页信息.
-     * 
+     *
      * @param totalElements 总内容(记录)数
      * @return PageInfo 分页信息
      */
     public static PageInfo of(long totalElements) {
-
         return new PageInfo(0, totalElements, totalElements);
-
     }
 
     /**
      * 创建分页信息.
-     * 
+     *
      * @param page          当前页位置(从0计)
      * @param size          当前页内容(记录)数
      * @param totalElements 总内容(记录)数
      * @return PageInfo 分页信息
      */
     public static PageInfo of(long page, long size, long totalElements) {
-
         return new PageInfo(page, size, totalElements);
-
     }
 
     /**
@@ -106,14 +98,37 @@ public final class PageInfo implements Serializable {
 
     /**
      * 创建分页信息.
-     * 
+     *
+     * @param totalElements 总内容(记录)数
+     */
+    private PageInfo(long totalElements) {
+        this(0, totalElements, totalElements);
+    }
+
+    /**
+     * 创建分页信息.
+     *
      * @param page          当前页位置(从0计)
      * @param size          当前页内容(记录)数
      * @param totalElements 总内容(记录)数
      */
     private PageInfo(long page, long size, long totalElements) {
+        this.recalculate(page, size, totalElements);
+    }
+
+    /**
+     * 重新计算分页信息.
+     *
+     * @param page          当前页位置(从0计)
+     * @param size          当前页内容(记录)数
+     * @param totalElements 总内容(记录)数
+     */
+    private void recalculate(long page, long size, long totalElements) {
         if (0 > page) {
             throw new IllegalArgumentException("page must be greater than or equal to 0.");
+        }
+        if (0 > totalElements) {
+            throw new IllegalArgumentException("totalElements must be greater than or equal to 0.");
         }
         if (0 >= size) {
             if (0 != totalElements) {
@@ -127,12 +142,18 @@ public final class PageInfo implements Serializable {
         this.totalPages = 0 != totalElements ? (totalElements % size == 0 ? totalElements / size : totalElements / size + 1) : 1;
         this.first = page <= 0;
         this.last = page >= this.totalPages - 1;
-        this.sizeOfElements = size >= totalElements ? totalElements : (!this.last ? size : page == this.totalPages - 1 ? totalElements % size : 0);
+        long offset;
+        try {
+            offset = Math.multiplyExact(page, size);
+        } catch (ArithmeticException e) {
+            offset = Long.MAX_VALUE;
+        }
+        this.sizeOfElements = Math.min(size, Math.max(0, totalElements - offset));
     }
 
     /**
      * 是否为最后一页: true: 是最后一页; false: 不是最后一页.
-     * 
+     *
      * @return boolean
      */
     public boolean isLast() {
@@ -141,7 +162,7 @@ public final class PageInfo implements Serializable {
 
     /**
      * 重置是否为最后一页: true: 是最后一页; false: 不是最后一页.
-     * 
+     *
      * @param last 是否为最后一页
      */
     public void setLast(boolean last) {
@@ -150,7 +171,7 @@ public final class PageInfo implements Serializable {
 
     /**
      * 是否为首页: true: 是首页; false: 不是首页.
-     * 
+     *
      * @return boolean
      */
     public boolean isFirst() {
@@ -159,7 +180,7 @@ public final class PageInfo implements Serializable {
 
     /**
      * 重置是否为首页: true: 是首页; false: 不是首页.
-     * 
+     *
      * @param first 是否为首页
      */
     public void setFirst(boolean first) {
@@ -168,7 +189,7 @@ public final class PageInfo implements Serializable {
 
     /**
      * 获取总内容(记录)数.
-     * 
+     *
      * @return long
      */
     public long getTotalElements() {
@@ -177,16 +198,16 @@ public final class PageInfo implements Serializable {
 
     /**
      * 重置总内容(记录)数.
-     * 
+     *
      * @param totalElements 总内容(记录)数
      */
     public void setTotalElements(long totalElements) {
-        this.totalElements = totalElements;
+        this.recalculate(this.page, this.size, totalElements);
     }
 
     /**
      * 获取总页数.
-     * 
+     *
      * @return long
      */
     public long getTotalPages() {
@@ -195,7 +216,7 @@ public final class PageInfo implements Serializable {
 
     /**
      * 重置总页数.
-     * 
+     *
      * @param totalPages 总页数
      */
     public void setTotalPages(long totalPages) {
@@ -204,7 +225,7 @@ public final class PageInfo implements Serializable {
 
     /**
      * 获取当前页位置(从0计).
-     * 
+     *
      * @return long
      */
     public long getPage() {
@@ -213,16 +234,16 @@ public final class PageInfo implements Serializable {
 
     /**
      * 重置当前页位置(从0计).
-     * 
+     *
      * @param page 当前页位置(从0计)
      */
     public void setPage(long page) {
-        this.page = page;
+        this.recalculate(page, this.size, this.totalElements);
     }
 
     /**
      * 获取当前页内容(记录)数.
-     * 
+     *
      * @return long
      */
     public long getSize() {
@@ -231,16 +252,16 @@ public final class PageInfo implements Serializable {
 
     /**
      * 重置当前页内容(记录)数.
-     * 
+     *
      * @param size 当前页内容(记录)数
      */
     public void setSize(long size) {
-        this.size = size;
+        this.recalculate(this.page, size, this.totalElements);
     }
 
     /**
      * 获取当前页实际内容(记录)数.
-     * 
+     *
      * @return long
      */
     public long getSizeOfElements() {
@@ -249,7 +270,7 @@ public final class PageInfo implements Serializable {
 
     /**
      * 重置当前页实际内容(记录)数.
-     * 
+     *
      * @param sizeOfElements 当前页实际内容(记录)数
      */
     public void setSizeOfElements(long sizeOfElements) {

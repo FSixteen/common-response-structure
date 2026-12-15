@@ -32,7 +32,7 @@ public class Response<T, E> implements Serializable {
 
     /** 提示内容. */
     @JsonInclude(value = Include.NON_NULL)
-    @Schema(description = "提示内容", requiredMode = RequiredMode.REQUIRED, accessMode = AccessMode.READ_ONLY)
+    @Schema(description = "提示内容", requiredMode = RequiredMode.NOT_REQUIRED, accessMode = AccessMode.READ_ONLY)
     private String msg;
 
     /** 元数据. */

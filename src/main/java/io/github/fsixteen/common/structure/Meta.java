@@ -21,8 +21,6 @@ import io.swagger.v3.oas.annotations.media.Schema.RequiredMode;
 public final class Meta<T, E> implements Serializable {
 
     private static final long serialVersionUID = 1L;
-    /** 空元数据实例. */
-    private static final Meta<Void, Void> VOID_INSTANCE = new Meta<>();
 
     /**
      * 数据内容.
@@ -51,7 +49,7 @@ public final class Meta<T, E> implements Serializable {
      * @return Meta&lt;Void, Void&gt;
      */
     public static Meta<Void, Void> of() {
-        return VOID_INSTANCE;
+        return new Meta<>();
     }
 
     /**

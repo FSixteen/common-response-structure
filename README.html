@@ -389,7 +389,10 @@ code {
 <li><a href="#%E6%93%8D%E4%BD%9C%E5%88%86%E7%B1%BB%E6%9E%9A%E4%B8%BE-type">操作分类枚举 (Type)</a></li>
 <li><a href="#%E9%A1%B9%E7%9B%AE%E7%BC%96%E7%A0%81%E9%85%8D%E7%BD%AE">项目编码配置</a>
 <ul>
+<li><a href="#%E9%85%8D%E7%BD%AE%E9%A1%B9">配置项</a></li>
 <li><a href="#%E8%AF%BB%E5%8F%96%E4%BC%98%E5%85%88%E7%BA%A7">读取优先级</a></li>
+<li><a href="#%E6%97%A7%E7%89%88%E9%A1%B9%E7%9B%AE%E7%BC%96%E7%A0%81%E8%87%AA%E5%8A%A8%E8%AF%86%E5%88%AB">旧版项目编码自动识别</a></li>
+<li><a href="#profile-%E9%85%8D%E7%BD%AE">Profile 配置</a></li>
 <li><a href="#%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B">配置示例</a></li>
 </ul>
 </li>
@@ -507,7 +510,7 @@ code {
 <td><strong>Type</strong> (操作分类)</td>
 <td>Bits 2-9</td>
 <td>8</td>
-<td>28 种操作类型（见 Type 枚举）</td>
+<td>33 个枚举常量（32 个业务操作 + 1 个内部占位）</td>
 </tr>
 <tr>
 <td><strong>Proj</strong> (项目编码)</td>
@@ -531,10 +534,12 @@ code {
 </div></code></pre>
 <h3 id="%E4%BD%8D%E8%BF%90%E7%AE%97%E5%85%AC%E5%BC%8F">位运算公式</h3>
 <p>核心计算逻辑位于 <a href="./src/main/java/io/github/fsixteen/common/structure/extend/Status.java">Status.java</a> 的 <code>bitOr</code> 方法:</p>
-<pre class="hljs"><code><div>code = (serviceCode &lt;&lt; <span class="hljs-number">22</span>) | PROJECT_CODE | vali.code() | type.code()
+<pre class="hljs"><code><div><span class="hljs-comment">// ProjectUtils.getProjectCode() 返回原始项目编码，范围 0~4095</span>
+<span class="hljs-keyword">long</span> projectCodeBits = ProjectUtils.getProjectCode() &lt;&lt; <span class="hljs-number">10</span>;
+code = (serviceCode &lt;&lt; <span class="hljs-number">22</span>) | projectCodeBits | vali.code() | type.code()
 </div></code></pre>
-<p>其中 <code>PROJECT_CODE</code> 在 <code>Status</code> 接口类加载时通过 <code>ProjectUtils.getProjectCode()</code> 初始化一次，之后的调用共享该值.</p>
-<p><code>PROJECT_CODE</code> 的值若指定, 需要保证后 10 位为 0, 或结合实际需求进行修正.</p>
+<p>其中 <code>Status.PROJECT_CODE</code> 在接口类加载时通过 <code>ProjectUtils.getProjectCode() &lt;&lt; 10</code> 初始化一次，之后的调用共享该值.</p>
+<p><code>ProjectUtils</code> 负责读取并自动识别原始/旧版项目编码；无法识别时输出告警并返回 <code>Constant.DEFAULT_PROJECT_CODE(0)</code>.</p>
 <h2 id="%E6%9C%89%E6%95%88%E6%80%A7%E5%AD%97%E5%85%B8-vali">有效性字典 (Vali)</h2>
 <p>枚举定义于 <a href="./src/main/java/io/github/fsixteen/common/structure/extend/Vali.java">Vali.java</a>，占用最低 2 位空间.</p>
 <table>
@@ -759,6 +764,12 @@ code {
 </tr>
 <tr>
 <td>32</td>
+<td>PLACEHOLDER</td>
+<td>占位符/不使用</td>
+<td>内部占位，不用于业务</td>
+</tr>
+<tr>
+<td>33</td>
 <td>OTHERS</td>
 <td>处理</td>
 <td>兜底/其他操作</td>
@@ -766,23 +777,32 @@ code {
 </tbody>
 </table>
 <blockquote>
-<p>注意: <code>PLACEHOLDER</code>（占位符/不使用）为内部测试用的枚举值，不对外暴露.</p>
+<p>注意: <code>PLACEHOLDER</code> 是 <code>public</code> 枚举常量，但仅用于内部占位/测试，不属于对外业务操作；<code>Status</code> 未提供对应的预定义供应商.</p>
 </blockquote>
 <h2 id="%E9%A1%B9%E7%9B%AE%E7%BC%96%E7%A0%81%E9%85%8D%E7%BD%AE">项目编码配置</h2>
-<p><a href="./src/main/java/io/github/fsixteen/common/structure/utils/ProjectUtils.java">ProjectUtils</a> 负责在类加载时读取 <code>project.code</code> 的值，用于填充状态码中的 <strong>Proj 字段</strong>（12 位，取值范围 0~4095）.</p>
+<p><a href="./src/main/java/io/github/fsixteen/common/structure/utils/ProjectUtils.java">ProjectUtils</a> 负责读取 <code>project.code</code>，并自动识别原始项目编码或旧版已左移值。<code>Status</code> 内部会将原始项目编码左移 10 位后填入 <strong>Proj 字段</strong>（Bits 10-21，12 位）.</p>
+<h3 id="%E9%85%8D%E7%BD%AE%E9%A1%B9">配置项</h3>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>project.code</code></td>
+<td><code>0</code></td>
+<td>原始项目编码，范围 <code>0~4095</code>；兼容旧版已左移值自动识别</td>
+</tr>
+</tbody>
+</table>
 <h3 id="%E8%AF%BB%E5%8F%96%E4%BC%98%E5%85%88%E7%BA%A7">读取优先级</h3>
-<p>按以下顺序依次查找，找到第一个非空值即停止:</p>
+<p><code>project.code</code> 按以下顺序依次查找，找到第一个非空值即停止:</p>
 <ol>
-<li><strong>环境变量</strong> <code>__PROJECT_CODE__</code></li>
+<li><strong>环境变量</strong> <code>PROJECT_CODE</code>（兼容旧名称 <code>__PROJECT_CODE__</code>）</li>
 <li><strong>系统属性</strong> <code>project.code</code>（即 <code>-Dproject.code=xxx</code>）</li>
-<li><strong>基础配置文件</strong>（按顺序）:
-<ul>
-<li><code>/application.yml</code> / <code>/application.yaml</code></li>
-<li><code>/application.properties</code></li>
-<li><code>/bootstrap.yml</code> / <code>/bootstrap.yaml</code></li>
-<li><code>/bootstrap.properties</code></li>
-</ul>
-</li>
 <li><strong>Profile 配置文件</strong>（仅当 <code>spring.profiles.active</code> 存在时）:
 <ul>
 <li><code>/application-{profile}.yml</code> / <code>/application-{profile}.yaml</code></li>
@@ -791,31 +811,101 @@ code {
 <li><code>/bootstrap-{profile}.properties</code></li>
 </ul>
 </li>
-<li><code>PROJECT_CODE</code> 的值若指定, 需要保证后 10 位为 0, 或结合实际需求进行修正.</li>
-</ol>
-<p><strong>Profile 的解析优先级</strong>（同样按顺序查找）:</p>
+<li><strong>基础配置文件</strong>（按顺序）:
 <ul>
-<li>环境变量 <code>__SPRING_PROFILES_ACTIVE__</code></li>
-<li>系统属性 <code>spring.profiles.active</code></li>
-<li>基础配置文件中的 <code>spring.profiles.active</code> 属性</li>
+<li><code>/application.yml</code> / <code>/application.yaml</code></li>
+<li><code>/application.properties</code></li>
+<li><code>/bootstrap.yml</code> / <code>/bootstrap.yaml</code></li>
+<li><code>/bootstrap.properties</code></li>
 </ul>
-<blockquote>
-<p>配置文件支持 <code>.yml</code> / <code>.yaml</code> / <code>.properties</code> 格式.YAML 文件使用 SnakeYAML 解析，支持嵌套 key（如 <code>project.code</code> 会解析为 <code>project -&gt; code</code> 的嵌套结构）.若未配置 <code>project.code</code> 或解析失败，默认值为 <code>0</code>.</p>
-</blockquote>
+</li>
+<li><code>project.code</code> 使用原始项目编号，范围 <code>0~4095</code>；大于 <code>4095</code> 且低 10 位为 <code>0</code> 时按旧版已左移值自动还原；无法识别时输出告警并返回 <code>0</code>.</li>
+</ol>
+<h3 id="%E6%97%A7%E7%89%88%E9%A1%B9%E7%9B%AE%E7%BC%96%E7%A0%81%E8%87%AA%E5%8A%A8%E8%AF%86%E5%88%AB">旧版项目编码自动识别</h3>
+<p>旧版本允许把 <code>project.code</code> 配置成已经左移 10 位的值。例如原始编码 <code>42</code> 对应的旧配置是:</p>
+<pre class="hljs"><code><div>42 &lt;&lt; 10 = 43008
+</div></code></pre>
+<p><code>1.2.0</code> 起自动识别旧版已左移值，无需额外配置参数。处理规则如下:</p>
+<table>
+<thead>
+<tr>
+<th><code>project.code</code></th>
+<th>解析结果</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>42</code></td>
+<td><code>42</code></td>
+<td>推荐的新配置</td>
+</tr>
+<tr>
+<td><code>1024</code></td>
+<td><code>1024</code></td>
+<td>有歧义，输出告警，按原始项目编码处理</td>
+</tr>
+<tr>
+<td><code>2048</code></td>
+<td><code>2048</code></td>
+<td>有歧义，输出告警，按原始项目编码处理</td>
+</tr>
+<tr>
+<td><code>3072</code></td>
+<td><code>3072</code></td>
+<td>有歧义，输出告警，按原始项目编码处理</td>
+</tr>
+<tr>
+<td><code>43008</code></td>
+<td><code>42</code></td>
+<td>自动识别为旧版已左移值，输出告警</td>
+</tr>
+<tr>
+<td><code>5000</code></td>
+<td><code>0</code></td>
+<td>非法值，输出告警，返回默认项目编码 <code>0</code></td>
+</tr>
+<tr>
+<td><code>-1</code></td>
+<td><code>0</code></td>
+<td>非法值，输出告警，返回默认项目编码 <code>0</code></td>
+</tr>
+</tbody>
+</table>
+<p>其中 <code>1024</code>、<code>2048</code>、<code>3072</code> 既是合法的原始项目编码，也是旧版已左移值，无法 100% 自动判断。当前策略是按原始项目编码处理并输出告警；如果它们实际是旧版值，请手工改为对应的原始编码 <code>1</code>、<code>2</code>、<code>3</code>.</p>
+<h3 id="profile-%E9%85%8D%E7%BD%AE">Profile 配置</h3>
+<p>Profile 的解析优先级如下:</p>
+<ul>
+<li>环境变量 <code>SPRING_PROFILES_ACTIVE</code>（兼容旧名称 <code>__SPRING_PROFILES_ACTIVE__</code>）</li>
+<li>系统属性 <code>spring.profiles.active</code></li>
+<li>基础配置文件中的 <code>spring.profiles.active</code></li>
+</ul>
+<p><code>spring.profiles.active</code> 支持逗号分隔多个 Profile，例如 <code>dev,local</code>；后声明的 Profile 优先级更高.</p>
+<p>配置文件支持 <code>.yml</code> / <code>.yaml</code> / <code>.properties</code> 格式。YAML 文件使用 SnakeYAML 解析，支持嵌套 key（如 <code>project.code</code> 会解析为 <code>project -&gt; code</code> 的嵌套结构）。如果 SnakeYAML 不存在或 YAML 解析失败，对应文件会被忽略并输出告警，不影响后续配置读取.</p>
 <h3 id="%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B">配置示例</h3>
-<p><strong>application.yml:</strong></p>
+<p><strong>新配置（推荐）:</strong></p>
+<pre class="hljs"><code><div><span class="hljs-attr">project:</span>
+  <span class="hljs-attr">code:</span> <span class="hljs-number">42</span>
+</div></code></pre>
+<pre class="hljs"><code><div><span class="hljs-meta">project.code</span>=<span class="hljs-string">42</span>
+</div></code></pre>
+<pre class="hljs"><code><div><span class="hljs-built_in">export</span> PROJECT_CODE=42
+<span class="hljs-comment"># 兼容旧名称</span>
+<span class="hljs-built_in">export</span> __PROJECT_CODE__=42
+<span class="hljs-comment"># 或</span>
+java -Dproject.code=42 -jar app.jar
+</div></code></pre>
+<p><strong>兼容旧版已左移配置:</strong></p>
 <pre class="hljs"><code><div><span class="hljs-attr">project:</span>
   <span class="hljs-attr">code:</span> <span class="hljs-number">43008</span>
 </div></code></pre>
-<p><strong>application.properties:</strong></p>
 <pre class="hljs"><code><div><span class="hljs-meta">project.code</span>=<span class="hljs-string">43008</span>
 </div></code></pre>
-<p><strong>环境变量方式:</strong></p>
-<pre class="hljs"><code><div><span class="hljs-comment"># 启动时设置</span>
-<span class="hljs-built_in">export</span> __PROJECT_CODE__=43008
+<pre class="hljs"><code><div><span class="hljs-built_in">export</span> PROJECT_CODE=43008
 <span class="hljs-comment"># 或</span>
 java -Dproject.code=43008 -jar app.jar
 </div></code></pre>
+<p>以上配置会自动还原为原始项目编码 <code>42</code>，并输出一次告警。建议尽快改为 <code>project.code: 42</code>.</p>
 <h2 id="%E7%8A%B6%E6%80%81%E6%A0%87%E8%AF%86%E6%8E%A5%E5%8F%A3-status">状态标识接口 (Status)</h2>
 <h3 id="statusinterface">StatusInterface</h3>
 <p>详见 <a href="./src/main/java/io/github/fsixteen/common/structure/StatusInterface.java">StatusInterface.java</a>，定义了状态码实体的基本契约:</p>
@@ -827,7 +917,7 @@ java -Dproject.code=43008 -jar app.jar
 }
 </div></code></pre>
 <h3 id="%E9%A2%84%E5%AE%9A%E4%B9%89%E4%BE%9B%E5%BA%94%E5%95%86">预定义供应商</h3>
-<p><a href="./src/main/java/io/github/fsixteen/common/structure/extend/Status.java">Status.java</a> 接口通过 <code>Supplier&lt;StatusInterface&gt;</code> 提供了 <strong>28 种操作 × 2 种有效性 = 56 个</strong> 预定义常量.每个常量名由 <code>操作枚举_有效性</code> 组成:</p>
+<p><a href="./src/main/java/io/github/fsixteen/common/structure/extend/Status.java">Status.java</a> 接口通过 <code>Supplier&lt;StatusInterface&gt;</code> 提供了 <strong>32 种业务操作 × 2 种有效性 = 64 个</strong> 预定义常量（不包含 <code>PLACEHOLDER</code>）.每个常量名由 <code>操作枚举_有效性</code> 组成:</p>
 <table>
 <thead>
 <tr>
@@ -1037,7 +1127,9 @@ java -Dproject.code=43008 -jar app.jar
 </table>
 <p>核心公式:</p>
 <pre class="hljs"><code><div><span class="hljs-comment">// 最终状态码</span>
-code = (serviceCode &lt;&lt; <span class="hljs-number">22</span>) | PROJECT_CODE | vali.code() | type.code()
+<span class="hljs-comment">// ProjectUtils.getProjectCode() 返回原始项目编码，范围 0~4095</span>
+<span class="hljs-keyword">long</span> projectCodeBits = ProjectUtils.getProjectCode() &lt;&lt; <span class="hljs-number">10</span>;
+code = (serviceCode &lt;&lt; <span class="hljs-number">22</span>) | projectCodeBits | vali.code() | type.code()
 <span class="hljs-comment">// 消息拼接逻辑</span>
 msg = (customMsg != <span class="hljs-keyword">null</span>) ? customMsg : (type.msg() + vali.msg())
 </div></code></pre>
@@ -1278,7 +1370,7 @@ msg = (customMsg != <span class="hljs-keyword">null</span>) ? customMsg : (type.
 </table>
 <p><code>err()</code> 系列完全相同，仅状态码从 SUCCESS 变为 ERROR.</p>
 <h3 id="ok-%E6%89%A9%E5%B1%95%E5%B7%A5%E5%8E%82">Ok 扩展工厂</h3>
-<p>详见 <a href="./src/main/java/io/github/fsixteen/common/structure/extend/Ok.java">Ok.java</a>，提供 28 种操作类型的成功应答工厂方法，各操作委托至 <code>oks/</code> 子包对应的接口:</p>
+<p>详见 <a href="./src/main/java/io/github/fsixteen/common/structure/extend/Ok.java">Ok.java</a>，提供 32 种业务操作类型的成功应答工厂方法，各操作委托至 <code>oks/</code> 子包对应的接口:</p>
 <table>
 <thead>
 <tr>
@@ -1509,19 +1601,45 @@ msg = (customMsg != <span class="hljs-keyword">null</span>) ? customMsg : (type.
 <pre class="hljs"><code><div><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>io.github.fsixteen<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span>
     <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>common-response-structure<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span>
-    <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>1.1.0<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">version</span>&gt;</span>1.2.0<span class="hljs-tag">&lt;/<span class="hljs-name">version</span>&gt;</span>
 <span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span>
 </div></code></pre>
 <ul>
 <li>Gradle</li>
 </ul>
-<pre class="hljs"><code><div>implementation <span class="hljs-string">group:</span> <span class="hljs-string">'io.github.fsixteen'</span>, <span class="hljs-string">name:</span> <span class="hljs-string">'common-response-structure'</span>, <span class="hljs-string">version:</span> <span class="hljs-string">'1.1.0'</span>
+<pre class="hljs"><code><div>implementation <span class="hljs-string">group:</span> <span class="hljs-string">'io.github.fsixteen'</span>, <span class="hljs-string">name:</span> <span class="hljs-string">'common-response-structure'</span>, <span class="hljs-string">version:</span> <span class="hljs-string">'1.2.0'</span>
 </div></code></pre>
 <ul>
 <li>Ivy</li>
 </ul>
-<pre class="hljs"><code><div><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span> <span class="hljs-attr">org</span>=<span class="hljs-string">"io.github.fsixteen"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"common-response-structure"</span> <span class="hljs-attr">rev</span>=<span class="hljs-string">"1.1.0"</span>/&gt;</span>
+<pre class="hljs"><code><div><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span> <span class="hljs-attr">org</span>=<span class="hljs-string">"io.github.fsixteen"</span> <span class="hljs-attr">name</span>=<span class="hljs-string">"common-response-structure"</span> <span class="hljs-attr">rev</span>=<span class="hljs-string">"1.2.0"</span>/&gt;</span>
 </div></code></pre>
+<blockquote>
+<p><strong>可选依赖说明</strong></p>
+<p><code>swagger-annotations</code> 和 <code>jackson-annotations</code> 在本库中均为可选依赖，不会自动传递给使用方.</p>
+<p>如果使用方需要生成 OpenAPI/Swagger 文档，请根据技术栈自行显式提供以下依赖之一，并保持版本与 <code>springdoc</code> / <code>swagger-core</code> 一致:</p>
+<ul>
+<li>Spring Boot 2 / <code>javax</code> 体系:</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>io.swagger.core.v3<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>swagger-annotations<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span>
+</div></code></pre>
+<ul>
+<li>Spring Boot 3 / <code>jakarta</code> 体系:</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-tag">&lt;<span class="hljs-name">dependency</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">groupId</span>&gt;</span>io.swagger.core.v3<span class="hljs-tag">&lt;/<span class="hljs-name">groupId</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">artifactId</span>&gt;</span>swagger-annotations-jakarta<span class="hljs-tag">&lt;/<span class="hljs-name">artifactId</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">dependency</span>&gt;</span>
+</div></code></pre>
+<p>如果不需要 Swagger/OpenAPI 文档，可以不添加上述依赖；本库的响应结构仍可正常使用，但 <code>@Schema</code> 注解不会参与文档生成.</p>
+</blockquote>
+<blockquote>
+<p><strong>Java 版本兼容</strong></p>
+<p>JAR 采用 Multi-Release 形式：普通 class 为 Java 8 字节码，<code>module-info.class</code> 位于 <code>META-INF/versions/9</code>。Java 8 可按普通 classpath JAR 使用，Java 9+ 可按模块路径使用.</p>
+</blockquote>
 <h2 id="%E4%BD%BF%E7%94%A8%E7%A4%BA%E4%BE%8B">使用示例</h2>
 <h3 id="%E5%88%86%E9%A1%B5%E8%AF%B7%E6%B1%82">分页请求</h3>
 <ul>

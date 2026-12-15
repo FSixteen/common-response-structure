@@ -16,7 +16,10 @@
   - [有效性字典 (Vali)](#有效性字典-vali)
   - [操作分类枚举 (Type)](#操作分类枚举-type)
   - [项目编码配置](#项目编码配置)
+    - [配置项](#配置项)
     - [读取优先级](#读取优先级)
+    - [旧版项目编码自动识别](#旧版项目编码自动识别)
+    - [Profile 配置](#profile-配置)
     - [配置示例](#配置示例)
   - [状态标识接口 (Status)](#状态标识接口-status)
     - [StatusInterface](#statusinterface)
@@ -99,7 +102,7 @@
 | 字段                      | 位范围     | 位数 | 说明                                                  |
 | ------------------------- | ---------- | ---- | ----------------------------------------------------- |
 | **Vali** (有效性)         | Bits 0-1   | 2    | 错误(0) / 成功(1)                                     |
-| **Type** (操作分类)       | Bits 2-9   | 8    | 28 种操作类型（见 Type 枚举）                         |
+| **Type** (操作分类)       | Bits 2-9   | 8    | 33 个枚举常量（32 个业务操作 + 1 个内部占位）         |
 | **Proj** (项目编码)       | Bits 10-21 | 12   | 项目编码，通过 `ProjectUtils` 读取配置获得            |
 | **Buss** (自定义业务编码) | Bits 22-51 | 30   | 由调用方通过 `serviceCode` 参数指定（最多 2^30 个值） |
 
@@ -117,12 +120,14 @@
 核心计算逻辑位于 [Status.java](./src/main/java/io/github/fsixteen/common/structure/extend/Status.java) 的 `bitOr` 方法:
 
 ```java
-code = (serviceCode << 22) | PROJECT_CODE | vali.code() | type.code()
+// ProjectUtils.getProjectCode() 返回原始项目编码，范围 0~4095
+long projectCodeBits = ProjectUtils.getProjectCode() << 10;
+code = (serviceCode << 22) | projectCodeBits | vali.code() | type.code()
 ```
 
-其中 `PROJECT_CODE` 在 `Status` 接口类加载时通过 `ProjectUtils.getProjectCode()` 初始化一次，之后的调用共享该值.
+其中 `Status.PROJECT_CODE` 在接口类加载时通过 `ProjectUtils.getProjectCode() << 10` 初始化一次，之后的调用共享该值.
 
-`PROJECT_CODE` 的值若指定, 需要保证后 10 位为 0, 或结合实际需求进行修正.
+`ProjectUtils` 负责读取并自动识别原始/旧版项目编码；无法识别时输出告警并返回 `Constant.DEFAULT_PROJECT_CODE(0)`.
 
 ## 有效性字典 (Vali)
 
@@ -139,96 +144,145 @@ Vali 与 Type 组合时，消息拼接格式为 `type.msg() + vali.msg()`，例�
 
 枚举定义于 [Type.java](./src/main/java/io/github/fsixteen/common/structure/extend/Type.java)，占用 8 位空间，每个枚举值步长为 `1 << 2 = 4`.
 
-| #   | 枚举常量   | 消息       | 典型使用场景         |
-| --- | ---------- | ---------- | -------------------- |
-| 1   | GENERAL    | 操作       | 无特定分类的通用操作 |
-| 2   | ARGS       | 参数       | 参数校验应答         |
-| 3   | INSERT     | 添加       | 新增数据应答         |
-| 4   | DELETE     | 删除       | 删除数据应答         |
-| 5   | UPDATE     | 修改       | 修改数据应答         |
-| 6   | SELECT     | 查询       | 查询数据应答         |
-| 7   | REGIST     | 注册       | 用户注册应答         |
-| 8   | RESET      | 重置       | 密码/数据重置应答    |
-| 9   | LOGIN      | 登录       | 登录认证应答         |
-| 10  | LOGOUT     | 登出       | 登出应答             |
-| 11  | PERMISSION | 权限       | 权限校验应答         |
-| 12  | UPLOAD     | 上传       | 文件上传应答         |
-| 13  | DOWNLOAD   | 下载       | 文件下载应答         |
-| 14  | CHECK      | 检测       | 数据检测/校验应答    |
-| 15  | WARNING    | 警告       | 警告信息             |
-| 16  | START      | 开始       | 流程/任务开始        |
-| 17  | PAUSE      | 暂停       | 流程/任务暂停        |
-| 18  | STOP       | 结束       | 流程/任务结束        |
-| 19  | NONDATA    | 暂无数据   | 查询无结果           |
-| 20  | EXISTED    | 数据已存在 | 数据唯一性校验       |
-| 21  | ENABLE     | 启用       | 启用状态变更         |
-| 22  | DISABLE    | 禁用       | 禁用状态变更         |
-| 23  | LOCK       | 锁定       | 锁定资源             |
-| 24  | UNLOCK     | 解锁       | 解锁资源             |
-| 25  | SEND       | 发送       | 消息/邮件发送        |
-| 26  | APPROVE    | 审批       | 审批流程             |
-| 27  | REJECT     | 驳回       | 驳回流程             |
-| 28  | LOAD       | 导入       | 数据导入             |
-| 29  | EXPORT     | 导出       | 数据导出             |
-| 30  | ARCHIVE    | 归档       | 数据归档             |
-| 31  | CANCEL     | 取消       | 取消操作             |
-| 32  | OTHERS     | 处理       | 兜底/其他操作        |
+| #   | 枚举常量    | 消息          | 典型使用场景         |
+| --- | ----------- | ------------- | -------------------- |
+| 1   | GENERAL     | 操作          | 无特定分类的通用操作 |
+| 2   | ARGS        | 参数          | 参数校验应答         |
+| 3   | INSERT      | 添加          | 新增数据应答         |
+| 4   | DELETE      | 删除          | 删除数据应答         |
+| 5   | UPDATE      | 修改          | 修改数据应答         |
+| 6   | SELECT      | 查询          | 查询数据应答         |
+| 7   | REGIST      | 注册          | 用户注册应答         |
+| 8   | RESET       | 重置          | 密码/数据重置应答    |
+| 9   | LOGIN       | 登录          | 登录认证应答         |
+| 10  | LOGOUT      | 登出          | 登出应答             |
+| 11  | PERMISSION  | 权限          | 权限校验应答         |
+| 12  | UPLOAD      | 上传          | 文件上传应答         |
+| 13  | DOWNLOAD    | 下载          | 文件下载应答         |
+| 14  | CHECK       | 检测          | 数据检测/校验应答    |
+| 15  | WARNING     | 警告          | 警告信息             |
+| 16  | START       | 开始          | 流程/任务开始        |
+| 17  | PAUSE       | 暂停          | 流程/任务暂停        |
+| 18  | STOP        | 结束          | 流程/任务结束        |
+| 19  | NONDATA     | 暂无数据      | 查询无结果           |
+| 20  | EXISTED     | 数据已存在    | 数据唯一性校验       |
+| 21  | ENABLE      | 启用          | 启用状态变更         |
+| 22  | DISABLE     | 禁用          | 禁用状态变更         |
+| 23  | LOCK        | 锁定          | 锁定资源             |
+| 24  | UNLOCK      | 解锁          | 解锁资源             |
+| 25  | SEND        | 发送          | 消息/邮件发送        |
+| 26  | APPROVE     | 审批          | 审批流程             |
+| 27  | REJECT      | 驳回          | 驳回流程             |
+| 28  | LOAD        | 导入          | 数据导入             |
+| 29  | EXPORT      | 导出          | 数据导出             |
+| 30  | ARCHIVE     | 归档          | 数据归档             |
+| 31  | CANCEL      | 取消          | 取消操作             |
+| 32  | PLACEHOLDER | 占位符/不使用 | 内部占位，不用于业务 |
+| 33  | OTHERS      | 处理          | 兜底/其他操作        |
 
-> 注意: `PLACEHOLDER`（占位符/不使用）为内部测试用的枚举值，不对外暴露.
+> 注意: `PLACEHOLDER` 是 `public` 枚举常量，但仅用于内部占位/测试，不属于对外业务操作；`Status` 未提供对应的预定义供应商.
 
 ## 项目编码配置
 
-[ProjectUtils](./src/main/java/io/github/fsixteen/common/structure/utils/ProjectUtils.java) 负责在类加载时读取 `project.code` 的值，用于填充状态码中的 **Proj 字段**（12 位，取值范围 0~4095）.
+[ProjectUtils](./src/main/java/io/github/fsixteen/common/structure/utils/ProjectUtils.java) 负责读取 `project.code`，并自动识别原始项目编码或旧版已左移值。`Status` 内部会将原始项目编码左移 10 位后填入 **Proj 字段**（Bits 10-21，12 位）.
+
+### 配置项
+
+| 配置项         | 默认值 | 说明                                                  |
+| -------------- | ------ | ----------------------------------------------------- |
+| `project.code` | `0`    | 原始项目编码，范围 `0~4095`；兼容旧版已左移值自动识别 |
 
 ### 读取优先级
 
-按以下顺序依次查找，找到第一个非空值即停止:
+`project.code` 按以下顺序依次查找，找到第一个非空值即停止:
 
-1. **环境变量** `__PROJECT_CODE__`
+1. **环境变量** `PROJECT_CODE`（兼容旧名称 `__PROJECT_CODE__`）
 2. **系统属性** `project.code`（即 `-Dproject.code=xxx`）
-3. **基础配置文件**（按顺序）:
-   - `/application.yml` / `/application.yaml`
-   - `/application.properties`
-   - `/bootstrap.yml` / `/bootstrap.yaml`
-   - `/bootstrap.properties`
-4. **Profile 配置文件**（仅当 `spring.profiles.active` 存在时）:
+3. **Profile 配置文件**（仅当 `spring.profiles.active` 存在时）:
    - `/application-{profile}.yml` / `/application-{profile}.yaml`
    - `/application-{profile}.properties`
    - `/bootstrap-{profile}.yml` / `/bootstrap-{profile}.yaml`
    - `/bootstrap-{profile}.properties`
-5. `PROJECT_CODE` 的值若指定, 需要保证后 10 位为 0, 或结合实际需求进行修正.
+4. **基础配置文件**（按顺序）:
+   - `/application.yml` / `/application.yaml`
+   - `/application.properties`
+   - `/bootstrap.yml` / `/bootstrap.yaml`
+   - `/bootstrap.properties`
+5. `project.code` 使用原始项目编号，范围 `0~4095`；大于 `4095` 且低 10 位为 `0` 时按旧版已左移值自动还原；无法识别时输出告警并返回 `0`.
 
-**Profile 的解析优先级**（同样按顺序查找）:
+### 旧版项目编码自动识别
 
-- 环境变量 `__SPRING_PROFILES_ACTIVE__`
+旧版本允许把 `project.code` 配置成已经左移 10 位的值。例如原始编码 `42` 对应的旧配置是:
+
+```text
+42 << 10 = 43008
+```
+
+`1.2.0` 起自动识别旧版已左移值，无需额外配置参数。处理规则如下:
+
+| `project.code` | 解析结果 | 说明                                   |
+| -------------- | -------- | -------------------------------------- |
+| `42`           | `42`     | 推荐的新配置                           |
+| `1024`         | `1024`   | 有歧义，输出告警，按原始项目编码处理   |
+| `2048`         | `2048`   | 有歧义，输出告警，按原始项目编码处理   |
+| `3072`         | `3072`   | 有歧义，输出告警，按原始项目编码处理   |
+| `43008`        | `42`     | 自动识别为旧版已左移值，输出告警       |
+| `5000`         | `0`      | 非法值，输出告警，返回默认项目编码 `0` |
+| `-1`           | `0`      | 非法值，输出告警，返回默认项目编码 `0` |
+
+其中 `1024`、`2048`、`3072` 既是合法的原始项目编码，也是旧版已左移值，无法 100% 自动判断。当前策略是按原始项目编码处理并输出告警；如果它们实际是旧版值，请手工改为对应的原始编码 `1`、`2`、`3`.
+
+### Profile 配置
+
+Profile 的解析优先级如下:
+
+- 环境变量 `SPRING_PROFILES_ACTIVE`（兼容旧名称 `__SPRING_PROFILES_ACTIVE__`）
 - 系统属性 `spring.profiles.active`
-- 基础配置文件中的 `spring.profiles.active` 属性
+- 基础配置文件中的 `spring.profiles.active`
 
-> 配置文件支持 `.yml` / `.yaml` / `.properties` 格式.YAML 文件使用 SnakeYAML 解析，支持嵌套 key（如 `project.code` 会解析为 `project -> code` 的嵌套结构）.若未配置 `project.code` 或解析失败，默认值为 `0`.
+`spring.profiles.active` 支持逗号分隔多个 Profile，例如 `dev,local`；后声明的 Profile 优先级更高.
+
+配置文件支持 `.yml` / `.yaml` / `.properties` 格式。YAML 文件使用 SnakeYAML 解析，支持嵌套 key（如 `project.code` 会解析为 `project -> code` 的嵌套结构）。如果 SnakeYAML 不存在或 YAML 解析失败，对应文件会被忽略并输出告警，不影响后续配置读取.
 
 ### 配置示例
 
-**application.yml:**
+**新配置（推荐）:**
+
+```yaml
+project:
+  code: 42
+```
+
+```properties
+project.code=42
+```
+
+```bash
+export PROJECT_CODE=42
+# 兼容旧名称
+export __PROJECT_CODE__=42
+# 或
+java -Dproject.code=42 -jar app.jar
+```
+
+**兼容旧版已左移配置:**
 
 ```yaml
 project:
   code: 43008
 ```
 
-**application.properties:**
-
 ```properties
 project.code=43008
 ```
 
-**环境变量方式:**
-
 ```bash
-# 启动时设置
-export __PROJECT_CODE__=43008
+export PROJECT_CODE=43008
 # 或
 java -Dproject.code=43008 -jar app.jar
 ```
+
+以上配置会自动还原为原始项目编码 `42`，并输出一次告警。建议尽快改为 `project.code: 42`.
 
 ## 状态标识接口 (Status)
 
@@ -247,7 +301,7 @@ public interface StatusInterface extends Serializable {
 
 ### 预定义供应商
 
-[Status.java](./src/main/java/io/github/fsixteen/common/structure/extend/Status.java) 接口通过 `Supplier<StatusInterface>` 提供了 **28 种操作 × 2 种有效性 = 56 个** 预定义常量.每个常量名由 `操作枚举_有效性` 组成:
+[Status.java](./src/main/java/io/github/fsixteen/common/structure/extend/Status.java) 接口通过 `Supplier<StatusInterface>` 提供了 **32 种业务操作 × 2 种有效性 = 64 个** 预定义常量（不包含 `PLACEHOLDER`）.每个常量名由 `操作枚举_有效性` 组成:
 
 | 操作       | 成功供应商           | 失败供应商         |
 | ---------- | -------------------- | ------------------ |
@@ -301,7 +355,9 @@ public interface StatusInterface extends Serializable {
 
 ```java
 // 最终状态码
-code = (serviceCode << 22) | PROJECT_CODE | vali.code() | type.code()
+// ProjectUtils.getProjectCode() 返回原始项目编码，范围 0~4095
+long projectCodeBits = ProjectUtils.getProjectCode() << 10;
+code = (serviceCode << 22) | projectCodeBits | vali.code() | type.code()
 // 消息拼接逻辑
 msg = (customMsg != null) ? customMsg : (type.msg() + vali.msg())
 ```
@@ -391,7 +447,7 @@ msg = (customMsg != null) ? customMsg : (type.msg() + vali.msg())
 
 ### Ok 扩展工厂
 
-详见 [Ok.java](./src/main/java/io/github/fsixteen/common/structure/extend/Ok.java)，提供 28 种操作类型的成功应答工厂方法，各操作委托至 `oks/` 子包对应的接口:
+详见 [Ok.java](./src/main/java/io/github/fsixteen/common/structure/extend/Ok.java)，提供 32 种业务操作类型的成功应答工厂方法，各操作委托至 `oks/` 子包对应的接口:
 
 | 静态方法          | 委托目标                    | 状态码               |
 | ----------------- | --------------------------- | -------------------- |
@@ -467,21 +523,51 @@ static <T> SimpleResponse<T> operation(T data, long page, long size, long totalE
 <dependency>
     <groupId>io.github.fsixteen</groupId>
     <artifactId>common-response-structure</artifactId>
-    <version>1.1.0</version>
+    <version>1.2.0</version>
 </dependency>
 ```
 
 - Gradle
 
 ```groovy
-implementation group: 'io.github.fsixteen', name: 'common-response-structure', version: '1.1.0'
+implementation group: 'io.github.fsixteen', name: 'common-response-structure', version: '1.2.0'
 ```
 
 - Ivy
 
 ```xml
-<dependency org="io.github.fsixteen" name="common-response-structure" rev="1.1.0"/>
+<dependency org="io.github.fsixteen" name="common-response-structure" rev="1.2.0"/>
 ```
+
+> **可选依赖说明**
+>
+> `swagger-annotations` 和 `jackson-annotations` 在本库中均为可选依赖，不会自动传递给使用方.
+>
+> 如果使用方需要生成 OpenAPI/Swagger 文档，请根据技术栈自行显式提供以下依赖之一，并保持版本与 `springdoc` / `swagger-core` 一致:
+>
+> - Spring Boot 2 / `javax` 体系:
+>
+> ```xml
+> <dependency>
+>     <groupId>io.swagger.core.v3</groupId>
+>     <artifactId>swagger-annotations</artifactId>
+> </dependency>
+> ```
+>
+> - Spring Boot 3 / `jakarta` 体系:
+>
+> ```xml
+> <dependency>
+>     <groupId>io.swagger.core.v3</groupId>
+>     <artifactId>swagger-annotations-jakarta</artifactId>
+> </dependency>
+> ```
+>
+> 如果不需要 Swagger/OpenAPI 文档，可以不添加上述依赖；本库的响应结构仍可正常使用，但 `@Schema` 注解不会参与文档生成.
+
+> **Java 版本兼容**
+>
+> JAR 采用 Multi-Release 形式：普通 class 为 Java 8 字节码，`module-info.class` 位于 `META-INF/versions/9`。Java 8 可按普通 classpath JAR 使用，Java 9+ 可按模块路径使用.
 
 ## 使用示例
 

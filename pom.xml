@@ -4,7 +4,7 @@
 
   <groupId>io.github.fsixteen</groupId>
   <artifactId>common-response-structure</artifactId>
-  <version>1.1.0</version>
+  <version>1.2.0</version>
   <packaging>jar</packaging>
 
   <name>common-response-structure</name>
@@ -32,7 +32,8 @@
   </scm>
 
   <properties>
-    <java.version>11</java.version>
+    <!-- 主代码兼容 Java 8；module-info 单独使用 Java 9 编译到 META-INF/versions/9. -->
+    <java.version>8</java.version>
     <encoding>UTF-8</encoding>
     <!-- 指定JDK版本 -->
     <maven.compiler.source>${java.version}</maven.compiler.source>
@@ -44,22 +45,24 @@
     <maven.compiler.encoding>${encoding}</maven.compiler.encoding>
     <argLine>-Dfile.encoding=${encoding}</argLine>
 
-    <swagger.v3.version>2.2.49</swagger.v3.version>
+    <swagger.v3.version>2.2.56</swagger.v3.version>
     <jackson.version>2.15.4</jackson.version>
-    <snakeyaml.version>2.6</snakeyaml.version>
-    <junit.jupiter.version>5.13.4</junit.jupiter.version>
+    <snakeyaml.version>2.7</snakeyaml.version>
+    <junit.jupiter.version>5.14.5</junit.jupiter.version>
   </properties>
 
   <dependencies>
     <dependency>
       <groupId>io.swagger.core.v3</groupId>
-      <artifactId>swagger-annotations</artifactId>
+      <artifactId>swagger-annotations-jakarta</artifactId>
       <version>${swagger.v3.version}</version>
+      <optional>true</optional>
     </dependency>
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-annotations</artifactId>
       <version>${jackson.version}</version>
+      <optional>true</optional>
     </dependency>
     <dependency>
       <groupId>org.yaml</groupId>
@@ -87,14 +90,26 @@
         </configuration>
         <executions>
           <execution>
-            <goals>
-              <goal>compile</goal>
-            </goals>
+            <id>default-compile</id>
             <configuration>
               <release>8</release>
               <excludes>
                 <exclude>**/module-info.java</exclude>
               </excludes>
+            </configuration>
+          </execution>
+          <execution>
+            <id>compile-java9-module-info</id>
+            <phase>process-classes</phase>
+            <goals>
+              <goal>compile</goal>
+            </goals>
+            <configuration>
+              <release>9</release>
+              <includes>
+                <include>module-info.java</include>
+              </includes>
+              <multiReleaseOutput>true</multiReleaseOutput>
             </configuration>
           </execution>
         </executions>
@@ -117,6 +132,7 @@
             </manifest>
             <manifestEntries>
               <Automatic-Module-Name>io.github.fsixteen.common.response.structure</Automatic-Module-Name>
+              <Multi-Release>true</Multi-Release>
             </manifestEntries>
           </archive>
         </configuration>
